@@ -17,8 +17,10 @@ export default function LoveStory() {
   useEffect(() => {
     const ol = line.current;
     if (!ol) return;
-    const items = Array.from(ol.querySelectorAll<HTMLElement>(".story-item"));
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // watch the still outer slot (li), never the swinging card: the card starts pushed off the side and turned in 3D,
+    // and some in-app browsers (Messenger, Instagram) measure that sliver as "not visible", so it never appeared
+    const items = Array.from(ol.querySelectorAll<HTMLElement>(".story-slot"));
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
       items.forEach((el) => el.classList.add("seen"));
       return;
     }
@@ -56,7 +58,8 @@ export default function LoveStory() {
 
         <ol ref={line} className="story-line">
           {chapters.map((c, i) => (
-            <li key={i} className={`story-item ${photoSide(c, i) === "right" ? "flip" : ""} `}>
+            <li key={i} className="story-slot">
+             <div className={`story-item ${photoSide(c, i) === "right" ? "flip" : ""}`}>
               {c.image && (
                 <figure className="story-photo">
                   <span className="story-shot">
@@ -75,6 +78,7 @@ export default function LoveStory() {
                 {c.title && <h3 className="story-title">{c.title}</h3>}
                 {c.text && <p className="story-body">{c.text}</p>}
               </div>
+             </div>
             </li>
           ))}
         </ol>
