@@ -11,11 +11,11 @@ const script = Pinyon_Script({ subsets: ["latin"], weight: "400", variable: "--f
 
 export async function generateMetadata(): Promise<Metadata> {
   const w = await getContent();
-  const couple = `${w.groom} & ${w.bride}`;
+  const couple = `${w.bride} & ${w.groom}`;
   return {
     metadataBase: new URL(siteUrl),
     applicationName: couple,
-    keywords: [...new Set([couple, `${w.groom} and ${w.bride}`, `${w.bride} and ${w.groom}`, `${w.groomFull} and ${w.brideFull}`, `${w.groom} and ${w.bride} wedding`, `${w.groomFull.split(" ").pop()} ${w.brideFull.split(" ").pop()} wedding`, "wedding", "wedding invitation", "Laoag wedding", "Paoay wedding", "Ilocos Norte wedding", "RSVP", w.dateLabel, w.ceremony.name, w.reception.name, w.hashtag].filter(Boolean))],
+    keywords: [...new Set([couple, `${w.groom} and ${w.bride}`, `${w.bride} and ${w.groom}`, `${w.groomFull} and ${w.brideFull}`, `${w.groom} and ${w.bride} wedding`, `${w.groomFull.split(" ").pop()} ${w.brideFull.split(" ").pop()} wedding`, "wedding", "wedding invitation", "San Miguel Bulacan wedding", "Bulacan wedding", "Christine and Neil wedding invitation", "RSVP", w.dateLabel, w.ceremony.name, w.reception.name, w.hashtag].filter(Boolean))],
     authors: [{ name: couple }],
     creator: couple,
     category: "wedding",
@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { themeColor: "#7e8f7f", colorScheme: "light", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#fdf8f1", colorScheme: "light", width: "device-width", initialScale: 1 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   // fonts & colours chosen in the dashboard (validated in lib/theme.ts)

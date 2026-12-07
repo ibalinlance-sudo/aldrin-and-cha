@@ -3,16 +3,16 @@ import { useEffect } from "react";
 
 // Floating gold particles behind the text of the sections with a plain background (light or dark).
 // Three depths: tiny sharp specks in front, soft glowing bokeh further back, and now and then a four-point star
-// that twinkles. Everything sways gently as it rises. On light paper a few rose petals also drift down, tumbling.
+// that twinkles. Everything sways gently as it rises. On light paper a few ivory petals also drift down, tumbling.
 // Photos are left alone: a section that opens with a photo banner gets particles only in its plain part below it.
 // The photo banners of the hero and the Entourage get "sparkle": golden glints over the photo (more twinkling stars).
 // One canvas per area, drawn only while it is on screen; nothing runs for visitors who ask for reduced motion.
 
-// [rgb, weight] — on light paper: antique gold, soft gold, sage, a touch of crimson and emerald; on dark panels: champagne golds
-const LIGHT = [["184,149,90", 5], ["210,182,127", 4], ["156,175,136", 2], ["138,28,43", 1], ["15,74,50", 1]] as const;
-const DARK = [["255,236,190", 4], ["241,214,150", 4], ["214,180,112", 3], ["201,214,182", 1]] as const;
-// falling petals (light paper only): crimson, burgundy, a soft blush
-const PETALS = [["138,28,43", 4], ["110,22,40", 3], ["176,64,80", 2], ["214,160,160", 2]] as const;
+// [rgb, weight] — on light paper: antique gold, soft gold, champagne, a touch of coffee and sage; on dark panels: champagne golds
+const LIGHT = [["179,139,62", 5], ["210,182,127", 4], ["217,198,168", 2], ["122,90,58", 1], ["168,181,154", 1]] as const;
+const DARK = [["255,236,190", 4], ["241,214,150", 4], ["214,180,112", 3], ["243,231,215", 1]] as const;
+// falling petals (light paper only): ivory, cream, champagne, a little gold
+const PETALS = [["255,252,245", 3], ["243,231,215", 4], ["217,198,168", 3], ["201,166,104", 2]] as const;
 type Kind = "speck" | "bokeh" | "star" | "petal";
 type Mote = { k: Kind; x: number; y: number; r: number; vy: number; sway: number; sp: number; ph: number; a: number; tw: number; c: string; rot: number; vr: number };
 

@@ -8,7 +8,7 @@ export const SECTIONS = [
   { key: "story", label: "Love story", note: "Timeline of chapters — edit in Love Story", anchor: "love-story", menu: "Love Story", edit: "story" },
   { key: "venues", label: "Ceremony & Reception", note: "With map QR codes and the day timeline", anchor: "details", menu: "Ceremony & Reception", edit: "venues" },
   { key: "stay", label: "Where to Stay", note: "Recommended hotels — edit in Where to Stay", anchor: "where-to-stay", menu: "Where to Stay", edit: "stay" },
-  { key: "explore", label: "Explore (places to visit)", note: "Sights near the venues — edit in Where to Stay", anchor: "explore", menu: "Explore Ilocos", edit: "stay" },
+  { key: "explore", label: "Explore (places to visit)", note: "Sights near the venues — edit in Where to Stay", anchor: "explore", menu: "Explore", edit: "stay" },
   { key: "dresscode", label: "Dress Code", anchor: "dress-code", menu: "Dress Code", edit: "dress" },
   { key: "entourage", label: "Entourage", anchor: "entourage", menu: "Entourage", edit: "entourage" },
   { key: "gallery", label: "Gallery & hashtag", anchor: "gallery", menu: "Gallery", edit: "photos" },
@@ -17,7 +17,7 @@ export const SECTIONS = [
   { key: "invitation", label: "“With grateful hearts” invitation", anchor: "invitation", edit: "messages" },
   { key: "rsvp", label: "RSVP", anchor: "rsvp", menu: "RSVP", edit: "responses" },
   { key: "wishes", label: "Wishes wall", note: "Hidden automatically until there are messages", anchor: "wishes", edit: "responses" },
-  { key: "reminders", label: "Gentle reminders", anchor: "reminders", menu: "Reminders", edit: "rsvp" },
+  { key: "reminders", label: "FAQs", anchor: "reminders", menu: "FAQs", edit: "rsvp" },
   { key: "thanks", label: "Thank you note", anchor: "thanks", edit: "messages" },
   { key: "gifts", label: "Gifts", anchor: "gifts", menu: "Gifts", edit: "gifts" },
 ] as const;

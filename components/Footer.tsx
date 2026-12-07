@@ -1,6 +1,7 @@
 "use client";
 import { useHiddenSections, useWedding } from "./WeddingProvider";
 import Monogram from "./Monogram";
+import Bubbles from "./Bubbles";
 import { IconUp } from "./Icons";
 import { menuSections } from "@/lib/sections";
 
@@ -16,9 +17,10 @@ export default function Footer() {
   const links = menuSections(wedding.layout?.order, hidden).map((s) => [SHORT[s.menu] ?? s.menu, s.anchor]);
   return (
     <footer id="footer" className="footer">
+      <Bubbles />
       <div className="footer-main">
         <span className="footer-seal"><Monogram /></span>
-        <p className="footer-names">{wedding.groom} <span>&amp;</span> {wedding.bride}</p>
+        <p className="footer-names">{wedding.bride} <span>&amp;</span> {wedding.groom}</p>
         <p className="footer-date"><span>{wedding.dateLabel}</span><i aria-hidden /><span>{wedding.ceremony.name}</span></p>
         {wedding.hashtag && <p className="footer-hash">{wedding.hashtag}</p>}
 

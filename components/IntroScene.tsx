@@ -5,6 +5,7 @@ import { weekdayOf } from "@/lib/date";
 import Monogram from "./Monogram";
 import CoupleName from "./CoupleName";
 import SealBurst from "./SealBurst";
+import EnvButterflies from "./EnvButterflies";
 import { defaultWedding } from "@/lib/wedding";
 import { BOUQUETS, bouquetSrc, openingPalette, type OpeningPalette } from "@/lib/opening";
 
@@ -175,7 +176,7 @@ export default function IntroScene({ stage, onOpen, onView }: { stage: Stage; gu
       <div className="intro-content">
         <header className="intro-head">
           {o.eyebrow && <p className="intro-eyebrow">{o.eyebrow}</p>}
-          <h1 className="intro-names"><CoupleName tone="light" /></h1>
+          <h1 className="intro-names"><CoupleName onDark /></h1>
           <p className="intro-date">{weekday} <i /> {wedding.dateLabel}</p>
         </header>
 
@@ -194,7 +195,7 @@ export default function IntroScene({ stage, onOpen, onView }: { stage: Stage; gu
               <span className="card-body">
                 {o.invited && <span className="card-invited">{o.invited}</span>}
                 {o.to && <span className="card-to">{o.to}</span>}
-                <span className="card-names">{wedding.nameImage ? <CoupleName /> : <>{wedding.groom} <i>&amp;</i> {wedding.bride}</>}</span>
+                <span className="card-names">{wedding.nameImage ? <CoupleName /> : <>{wedding.bride} <i>&amp;</i> {wedding.groom}</>}</span>
                 <span className="card-when">
                   <span>{weekday.slice(0, 3)}</span>
                   <b>{Number(wedding.dateISO.slice(8, 10))}</b>
@@ -234,6 +235,9 @@ export default function IntroScene({ stage, onOpen, onView }: { stage: Stage; gu
               ))}
             </span>
           )}
+
+          {/* beige butterflies that climb out of the envelope once the flap is open */}
+          <EnvButterflies fire={stage !== "closed"} envRef={envRef} />
 
           <span className="env-pocket">
             <EnvelopeFront p={pal} />
@@ -305,7 +309,7 @@ function Flourish({ sprig }: { sprig?: boolean }) {
 /* ───────── envelope artwork (SVG) ───────── */
 // Matte envelope, striped liner with line-drawn peonies, wax seal. Colours come from the dashboard (lib/opening.ts).
 
-const SHADOW = "#28332a";
+const SHADOW = "#3f311c";
 type P = { p: OpeningPalette };
 
 // matte paper: fine tooth + soft mottling, multiplied over the flat colour
@@ -519,7 +523,7 @@ function WaxSeal({ id, p }: P & { id: string }) {
           <stop offset="0" stopColor={p.waxIn1} /><stop offset="1" stopColor={p.waxIn2} />
         </radialGradient>
         <filter id={`waxShadow-${id}`} x="-30%" y="-30%" width="160%" height="160%">
-          <feDropShadow dx="1" dy="4" stdDeviation="3.5" floodColor="#1f2a21" floodOpacity=".55" />
+          <feDropShadow dx="1" dy="4" stdDeviation="3.5" floodColor="#352814" floodOpacity=".55" />
         </filter>
       </defs>
       {/* irregular poured-wax edge */}
@@ -527,7 +531,7 @@ function WaxSeal({ id, p }: P & { id: string }) {
         d="M60 4 C 74 3, 82 9, 92 12 C 104 16, 109 26, 113 37 C 118 48, 116 58, 117 68 C 118 82, 111 92, 102 101 C 93 110, 82 115, 68 116 C 55 118, 44 117, 33 111 C 21 105, 12 97, 7 85 C 2 73, 3 62, 4 51 C 5 39, 10 27, 19 19 C 29 10, 44 5, 60 4 Z" />
       {/* stamped recess */}
       <circle cx="60" cy="60" r="38" fill={`url(#waxInner-${id})`} />
-      <circle cx="60" cy="60" r="38" fill="none" stroke="#28332a" strokeOpacity=".5" strokeWidth="2" />
+      <circle cx="60" cy="60" r="38" fill="none" stroke="#3f311c" strokeOpacity=".5" strokeWidth="2" />
       <circle cx="60" cy="60" r="40.5" fill="none" stroke="#d2a26f" strokeOpacity=".32" strokeWidth="1.5" />
       {/* glossy highlight */}
       <ellipse cx="40" cy="30" rx="16" ry="7" fill="#fff" fillOpacity=".16" transform="rotate(-30 40 30)" />

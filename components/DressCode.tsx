@@ -13,7 +13,7 @@ function highlightAttire(text: string) {
 
 export default function DressCode() {
   const wedding = useWedding();
-  const [open, setOpen] = useState<number | null>(0); // the first group (Attire Guide) starts open
+  const [open, setOpen] = useState<number | null>(null); // every group starts closed; tap one to open it
   const dc = wedding.dressCode;
   const groups = dc.showGroups === false ? [] : dc.groups.filter((g) => !g.hidden);
   const showMotif = dc.showMotif !== false && wedding.motif.length > 0;
@@ -32,16 +32,17 @@ export default function DressCode() {
       </div>
       <div className="section dress-body" style={{ paddingTop: 30 }}>
         {dc.showGuide !== false && dc.guideImage && (
-          <div className="dress-figures reveal d1">
-            <img src={dc.guideImage} alt="Attire guide in the wedding colors" loading="lazy" decoding="async" />
-          </div>
+          <figure className="dress-guide reveal d1">
+            <img src={dc.guideImage} alt="Guest attire guide in the wedding colors" loading="lazy" decoding="async" />
+            <figcaption>Attire Inspiration</figcaption>
+          </figure>
         )}
         <div className="narrow">
           {dc.kind && <p className="dress-kind reveal">{dc.kind}</p>}
           {showMotif && (
             <div className="motif reveal d1">
-              {wedding.motif.map((c) => (
-                <div key={c.hex + c.name} className="motif-item">
+              {wedding.motif.map((c, i) => (
+                <div key={c.hex + c.name} className="motif-item" style={{ ["--i" as string]: i }}>
                   <span className="motif-dot" style={{ background: c.hex }} />
                   <span className="motif-name">{c.name}</span>
                 </div>
@@ -56,22 +57,28 @@ export default function DressCode() {
                 return (
                   <div key={g.title + i} className={`acc-item ${isOpen ? "open" : ""}`}>
                     <button className="acc-btn" onClick={() => setOpen(isOpen ? null : i)} aria-expanded={isOpen}>
-                      {g.title} <IconChevron />
+                      <span className="acc-title">{g.title}</span>
+                      <span className="acc-icon" aria-hidden><IconChevron /></span>
                     </button>
                     <div className="acc-panel" role="region" aria-hidden={!isOpen}>
                       <div>
                         <div className="acc-content">
-                          {g.image && <img className="acc-img" src={g.image} alt={`${g.title} attire`} loading="lazy" decoding="async" />}
+                          {g.image && (
+                            <img className="acc-img" src={g.image} alt={`${g.title} attire`} loading="lazy" decoding="async" />
+                          )}
                           {(g.gentlemen || g.ladies) && (
                             <div className="attire">
-                              {g.gentlemen && <div><h4>Gentlemen</h4><p>{highlightAttire(g.gentlemen)}</p></div>}
-                              {g.ladies && <div><h4>Ladies</h4><p>{highlightAttire(g.ladies)}</p></div>}
+                              {g.gentlemen && <div className="attire-col"><h4>Gentlemen</h4><p>{highlightAttire(g.gentlemen)}</p></div>}
+                              {g.gentlemen && g.ladies && <span className="attire-sep" aria-hidden />}
+                              {g.ladies && <div className="attire-col"><h4>Ladies</h4><p>{highlightAttire(g.ladies)}</p></div>}
                             </div>
                           )}
                           {g.colors.length > 0 && (
                             <div className="swatches">
                               <small>Palette</small>
-                              {g.colors.map((c, k) => <span key={c + k} className="swatch" style={{ background: c }} title={c} />)}
+                              <span className="swatch-row">
+                                {g.colors.map((c, k) => <span key={c + k} className="swatch" style={{ background: c }} title={c} />)}
+                              </span>
                             </div>
                           )}
                           {g.note && <p className="acc-note">{g.note}</p>}

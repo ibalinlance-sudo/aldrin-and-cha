@@ -53,8 +53,8 @@ export function customRoleOf(role: string, custom: CustomRole[] = []): CustomRol
 export function slotOf(role: string, custom: CustomRole[] = []): Slot | null {
   const r = (role || "").toLowerCase().replace(/[’']/g, "'");
   // parents and the three secondary sponsors are built in now (they win over an older custom role of the same name)
-  if (/parent|father|mother/.test(r) && /groom/.test(r)) return { group: "parentsGroom" };
-  if (/parent|father|mother/.test(r) && /bride/.test(r)) return { group: "parentsBride" };
+  if (/parent|father|mother|family/.test(r) && /groom/.test(r)) return { group: "parentsGroom" };
+  if (/parent|father|mother|family/.test(r) && /bride/.test(r)) return { group: "parentsBride" };
   if (/candle/.test(r)) return { group: "candleSponsors" };
   if (/veil/.test(r)) return { group: "veilSponsors" };
   if (/\bcord\b/.test(r)) return { group: "cordSponsors" };

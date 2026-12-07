@@ -59,10 +59,12 @@ export default function Gifts() {
                 </div>
 
                 <dl className="gift-details">
-                  <div>
-                    <dt className="gift-label">Account name</dt>
-                    <dd className="gift-name">{a.accountName}</dd>
-                  </div>
+                  {a.accountName.trim() && (
+                    <div>
+                      <dt className="gift-label">Account name</dt>
+                      <dd className="gift-name">{a.accountName}</dd>
+                    </div>
+                  )}
                   <div>
                     <dt className="gift-label">Account number</dt>
                     <dd className={`gift-num ${soon ? "is-soon" : ""}`}>

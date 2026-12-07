@@ -7,6 +7,7 @@ import Image from "next/image";
 import { useWedding } from "./WeddingProvider";
 import { photoSide } from "@/lib/wedding";
 import SectionDeco from "./SectionDeco";
+import Bubbles from "./Bubbles";
 
 export default function LoveStory() {
   const { loveStory } = useWedding();
@@ -44,6 +45,7 @@ export default function LoveStory() {
   return (
     <section id="love-story" className="section sec-cream grain story has-deco">
       <SectionDeco spots={["tr", "bl", "ml"]} />
+      <Bubbles variant="scatter" />
       <div className="container">
         <header className="sec-head reveal">
           <p className="eyebrow">{loveStory.eyebrow}</p>
@@ -61,7 +63,9 @@ export default function LoveStory() {
                     {/* Library photos are 2000×3000 originals but show at ≤340px: serve a resized copy so it
                         downloads and decodes fast. Fetch early (eager, low priority) so it is ready before the card
                         swings in. Uploaded/remote photos pass through untouched. */}
-                    <Image src={c.image} alt={c.title} fill sizes="(max-width: 759px) 46vw, 340px" quality={78}
+                    {/* the whole photo at its own shape (portrait or landscape), never cropped */}
+                    <Image src={c.image} alt={c.title} width={0} height={0} sizes="(max-width: 759px) 46vw, 340px" quality={78}
+                      style={{ width: "100%", height: "auto" }}
                       loading="eager" fetchPriority="low" unoptimized={!c.image.startsWith("/")} />
                   </span>
                 </figure>

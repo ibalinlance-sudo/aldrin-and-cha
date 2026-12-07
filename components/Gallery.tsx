@@ -1,13 +1,23 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useWedding } from "./WeddingProvider";
 import { IconCopy } from "./Icons";
 import { useToast, copyText } from "./useToast";
 
+// photos never shown in "Our Story in Frames", even if they are in the gallery list
+const HIDDEN = new Set([
+  "/images/portrait/couples (4).webp",
+  "/images/portrait/couples (15).webp",
+  "/images/portrait/couples (60).webp",
+]);
+const isHidden = (src: string) => {
+  try { return HIDDEN.has(decodeURI(src.split(/[?#]/)[0])); } catch { return HIDDEN.has(src); }
+};
+
 export default function Gallery() {
   const [idx, setIdx] = useState<number | null>(null);
   const wedding = useWedding();
-  const srcs = wedding.photos.gallery;
+  const srcs = useMemo(() => wedding.photos.gallery.filter((s) => !isHidden(s)), [wedding.photos.gallery]);
   const toast = useToast();
   const go = useCallback((d: number) => setIdx((i) => (i === null ? i : (i + d + srcs.length) % srcs.length)), [srcs.length]);
 
