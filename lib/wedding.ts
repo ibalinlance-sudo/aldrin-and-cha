@@ -26,10 +26,10 @@ export const defaultWedding = {
   meta: {
     title: "Ivanne & Claudine · March 20, 2027 · Wedding Invitation",
     description: "Together with their families, Ivanne & Claudine joyfully invite you to celebrate their wedding on Saturday, March 20, 2027 — ceremony at 9:00 AM at the Metropolitan Cathedral Parish of St. John the Evangelist, Dagupan City, and reception at 12:00 PM at The Village Royale, Calasiao, Pangasinan. Open your invitation and kindly RSVP by February 20, 2027.",
-    // link preview shown in Messenger, Viber, WhatsApp, iMessage… (1200 × 630 JPEG)
-    image: "/og/ivanne-claudine-preview.jpg",
-    imageWidth: 1200, // the real size of the picture above, sent with the preview so apps can lay it out before loading it
-    imageHeight: 630,
+    // link preview shown in Messenger, Viber, WhatsApp, iMessage… (og/LinkPreview.png)
+    image: "/og/LinkPreview.png",
+    imageWidth: 1734, // the real size of the picture above, sent with the preview so apps can lay it out before loading it
+    imageHeight: 907,
   },
 
   // Background music (loops after the envelope opens)
