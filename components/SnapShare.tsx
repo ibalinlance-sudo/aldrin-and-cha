@@ -68,7 +68,7 @@ export default function SnapShare() {
   // the upload QR opens the site straight on this card (components/Opening.tsx skips the envelope for ?upload=1)
   const uploadUrl = url && `${url}?upload=1`;
 
-  const couple = `${wedding.bride} & ${wedding.groom}`;
+  const couple = `${wedding.groom} & ${wedding.bride}`;
   const text = `You're invited to the wedding of ${couple}! ${wedding.hashtag ?? ""}`.trim();
   const links = useMemo(() => {
     if (!url) return [];
@@ -93,7 +93,7 @@ export default function SnapShare() {
   const saveQr = (value = url, kind = "invitation") => {
     const a = document.createElement("a");
     a.href = qrPng(value);
-    a.download = `${wedding.bride}-${wedding.groom}-${kind}-QR.png`.replace(/\s+/g, "-");
+    a.download = `${wedding.groom}-${wedding.bride}-${kind}-QR.png`.replace(/\s+/g, "-");
     a.click();
   };
 

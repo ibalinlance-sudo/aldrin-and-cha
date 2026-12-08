@@ -2,19 +2,23 @@
 import { useEffect, useRef } from "react";
 import { ButterflyArt } from "./ButterflyArt";
 
-// Beige butterflies that climb out of the envelope once the flap is open.
+// Butterflies in the motif colours that climb out of the envelope once the flap is open.
 // Each one starts hidden inside the envelope (between the card and the front pocket, globals.css .env-fly) and is
 // moved in front of everything once it clears the top edge. When it is out, it is handed to the garden
 // (ButterflyGarden, a "butterfly:free" event), where it lives on its own: wanders, lands, rests, flies off when touched.
 // Off for reduced motion.
 
-// [start x (fraction of the envelope's width), size, delay ms, flap s, climb ms, heads right?]
-const FLIGHTS: [number, number, number, number, number, boolean][] = [
-  [0.46, 0.85, 0, 0.16, 1900, false],
-  [0.56, 0.62, 380, 0.13, 1700, true],
-  [0.38, 0.74, 760, 0.145, 1600, false],
-  [0.62, 0.95, 1100, 0.17, 1800, true],
-  [0.5, 0.55, 1500, 0.12, 1500, true],
+// [start x (fraction of the envelope's width), size, delay ms, flap s, climb ms, heads right?, tone (ButterflyArt BUTTERFLY_TONES)]
+const FLIGHTS: [number, number, number, number, number, boolean, number][] = [
+  [0.46, 0.85, 0, 0.16, 1900, false, 0],
+  [0.56, 0.62, 300, 0.13, 1700, true, 1],
+  [0.38, 0.74, 600, 0.145, 1600, false, 2],
+  [0.62, 0.95, 900, 0.17, 1800, true, 3],
+  [0.5, 0.55, 1200, 0.12, 1500, true, 4],
+  [0.32, 0.68, 1500, 0.14, 1700, false, 1],
+  [0.68, 0.78, 1800, 0.155, 1750, true, 0],
+  [0.44, 0.6, 2100, 0.125, 1550, false, 3],
+  [0.58, 0.88, 2400, 0.165, 1850, true, 2],
 ];
 const START_MS = 2300; // the flap is almost fully open by now (flapOpen: 0.75–2.85s)
 
@@ -27,7 +31,7 @@ const bezD = (a: number, b: number, c: number, d: number, t: number) => {
   return 3 * u * u * (b - a) + 6 * u * t * (c - b) + 3 * t * t * (d - c);
 };
 
-export type FreeButterfly = { x: number; y: number; vx: number; vy: number; heading: number; scale: number; size: number; flap: number };
+export type FreeButterfly = { x: number; y: number; vx: number; vy: number; heading: number; scale: number; size: number; flap: number; tone: number; leave?: boolean };
 
 export default function EnvButterflies({ fire, envRef }: { fire: boolean; envRef: React.RefObject<HTMLElement | null> }) {
   const flies = useRef<(HTMLSpanElement | null)[]>([]);
@@ -41,17 +45,20 @@ export default function EnvButterflies({ fire, envRef }: { fire: boolean; envRef
     const paths = FLIGHTS.map(([fx, , , , , right], i) => {
       const side = right ? 1 : -1, x0 = fx * W;
       return {
-        x: [x0, x0 + side * W * 0.03, x0 + side * W * (0.12 + i * 0.03), x0 + side * W * (0.2 + i * 0.04)],
+        x: [x0, x0 + side * W * 0.03, x0 + side * W * (0.12 + (i % 5) * 0.03), x0 + side * W * (0.2 + (i % 5) * 0.04)],
         y: [H * 0.78, -H * 0.1, -H * 0.35, -H * (0.45 + (i % 3) * 0.12)],
       };
     });
 
     const freed = FLIGHTS.map(() => false);
+    // 2 or 3 of them (picked at random) only pass through: they fly off the page, leaving 6–7 on the site
+    const order = FLIGHTS.map((_, i) => i).sort(() => Math.random() - 0.5);
+    const leavers = new Set(order.slice(0, Math.random() < 0.5 ? 2 : 3));
     let raf = 0;
     const t0 = performance.now() + START_MS;
     const tick = (now: number) => {
       let alive = false;
-      FLIGHTS.forEach(([, size, delay, flap, dur], i) => {
+      FLIGHTS.forEach(([, size, delay, flap, dur, , tone], i) => {
         const el = flies.current[i];
         if (!el || freed[i]) return;
         alive = true;
@@ -79,7 +86,7 @@ export default function EnvButterflies({ fire, envRef }: { fire: boolean; envRef
           const len = Math.hypot(dx, dy) || 1;
           const detail: FreeButterfly = {
             x: r.left + r.width / 2, y: r.top + r.height / 2 + window.scrollY,
-            vx: (dx / len) * speed, vy: (dy / len) * speed, heading, scale: scale * k, size, flap,
+            vx: (dx / len) * speed, vy: (dy / len) * speed, heading, scale: scale * k, size, flap, tone, leave: leavers.has(i),
           };
           window.dispatchEvent(new CustomEvent("butterfly:free", { detail }));
           el.style.opacity = "0";
@@ -94,10 +101,10 @@ export default function EnvButterflies({ fire, envRef }: { fire: boolean; envRef
 
   return (
     <>
-      {FLIGHTS.map(([, , , flap], i) => (
+      {FLIGHTS.map(([, , , flap, , , tone], i) => (
         <span key={i} ref={(el) => { flies.current[i] = el; }} className="env-fly bfly" aria-hidden
           style={{ "--flap": `${flap}s`, "--flap-delay": `${-i * 0.05}s` } as React.CSSProperties}>
-          <ButterflyArt id={`e${i}`} />
+          <ButterflyArt id={`e${i}`} tone={tone} />
         </span>
       ))}
     </>
