@@ -5,60 +5,60 @@ import type { CustomFont, FontRole, Sizes } from "./theme";
 // ─────────────────────────────────────────────────────────────
 
 export const defaultWedding = {
-  // The couple's lettering reads "Ivanne and Claudine": the site shows the groom first.
-  groom: "Ivanne",
-  bride: "Claudine",
-  groomFull: "Ivanne Biason",
-  brideFull: "Claudine Tamayo",
-  monogram: ["I", "C"] as [string, string],
-  monogramImage: "/monogram/monogram-web.png", // shape-only PNG used as a CSS mask (made from monogram.webp)
-  // the couple's names as lettering (loader, envelope card, hero); "" = typed names instead (made from CoupleName.png)
+  // The couple's lettering reads "Mark and Mika": the site shows the groom first.
+  groom: "Mark",
+  bride: "Mika",
+  groomFull: "Engr. Arnold Mark C. Tumbaga",
+  brideFull: "Dr. Rosabel Mikaela V. Orlino",
+  monogram: ["M", "M"] as [string, string],
+  monogramImage: "/monogram/monogram-web.png", // shape-only PNG used as a CSS mask (made from monogram.png)
+  // the couple's names as lettering (loader, envelope card, hero); "" = typed names instead (made from couplename.png)
   nameImage: "/monogram/couple-name.webp",
-  // white lettering for the dark loading screen and the hero photo (made from CoupleName.png); "" = nameImage
+  // white lettering for the dark loading screen and the hero photo (made from couplename.png); "" = nameImage
   nameImageLight: "/monogram/couple-name-light.webp",
-  hashtag: "#IvAndClaudineWedding", // the couple's wedding hashtag ("" hides it)
+  hashtag: "#MarkAndMika2027", // the couple's wedding hashtag ("" hides it)
 
-  // ISO date with Philippine timezone offset (+08:00) — ceremony at 9:00 AM, reception from 12:00 NN
-  dateISO: "2027-03-20T09:00:00+08:00",
-  dateLabel: "March 20, 2027",
-  endISO: "2027-03-20T15:30:00+08:00", // after the send-off (for search engines' event listing)
+  // ISO date with Philippine timezone offset (+08:00) — ceremony at 1:30 PM, reception from 4:00 PM
+  dateISO: "2027-01-08T13:30:00+08:00",
+  dateLabel: "January 8, 2027",
+  endISO: "2027-01-08T21:00:00+08:00", // after the send-off (for search engines' event listing)
 
   meta: {
-    title: "Ivanne & Claudine · March 20, 2027 · Wedding Invitation",
-    description: "Together with their families, Ivanne & Claudine joyfully invite you to celebrate their wedding on Saturday, March 20, 2027 — ceremony at 9:00 AM at the Metropolitan Cathedral Parish of St. John the Evangelist, Dagupan City, and reception at 12:00 PM at The Village Royale, Calasiao, Pangasinan. Open your invitation and kindly RSVP by February 20, 2027.",
+    title: "Mark & Mika · January 8, 2027 · Wedding Invitation",
+    description: "Together with their families, Mark & Mika joyfully invite you to celebrate their wedding on Friday, January 8, 2027 — ceremony at 1:30 PM at St. William the Hermit Cathedral, San Fernando City, La Union, and reception at 4:00 PM at Solara Resort and Events Place, Biday, San Fernando City. Open your invitation and kindly RSVP.",
     // link preview shown in Messenger, Viber, WhatsApp, iMessage… (og/LinkPreview.png)
     image: "/og/LinkPreview.png",
-    imageWidth: 1734, // the real size of the picture above, sent with the preview so apps can lay it out before loading it
-    imageHeight: 907,
+    imageWidth: 1732, // the real size of the picture above, sent with the preview so apps can lay it out before loading it
+    imageHeight: 908,
   },
 
   // Background music (loops after the envelope opens)
-  music: "/audio/Goodness%20Of%20God%20X%20Oceans%20X%20Gratitude%20(Wedding%20Entrance%20version).mp3",
+  music: "/audio/Jolianne%2C%20Arthur%20Nery%20-%20Palayo%20Sa%20Mundo%20(Lyrics).mp3",
 
-  // Ceremony at the cathedral, reception at The Village Royale (components/Venues.tsx shows them as two venues).
+  // Ceremony at the cathedral, reception at Solara (components/Venues.tsx shows them as two venues).
   ceremony: {
     label: "Ceremony",
-    name: "Metropolitan Cathedral Parish of St. John the Evangelist",
-    address: "Burgos St, Downtown District, Dagupan City, Pangasinan",
-    time: "9:00 AM",
+    name: "St. William the Hermit Cathedral",
+    address: "Gomez St., San Fernando, San Fernando City, La Union",
+    time: "1:30 PM",
     image: "ceremony",
-    images: ["/images/details/ceremony.webp", "/images/details/ceremony%20(2).webp"] as string[],
-    mapUrl: "https://maps.app.goo.gl/gyVBV2CdvQ4KgAC87",
+    images: ["/images/details/ceremony-1.webp", "/images/details/ceremony-2.webp", "/images/details/ceremony-3.webp"] as string[],
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=St.+William+the+Hermit+Cathedral+San+Fernando+La+Union",
   },
   reception: {
     label: "Reception",
-    name: "The Village Royale",
-    address: "Bued, Calasiao, Pangasinan, Philippines",
-    time: "12:00 PM",
+    name: "Solara Resort and Events Place",
+    address: "Sitio 1, Biday, San Fernando City, La Union",
+    time: "4:00 PM",
     image: "reception",
-    images: ["/images/details/reception%20(1).webp", "/images/details/reception%20(2).webp"] as string[],
-    mapUrl: "https://maps.app.goo.gl/DqfzZCzJHT76Z1vh8",
+    images: ["/images/details/reception-1.webp", "/images/details/reception-2.webp"] as string[],
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Solara+Resort+and+Events+Place+Biday+San+Fernando+La+Union",
   },
 
   // Save the Date film (YouTube), shown right after the calendar. Paste any YouTube link in the dashboard.
   // thumbnail: picture shown before playing (empty = YouTube's own thumbnail)
   video: {
-    url: "https://youtu.be/gUJPvmIW-xE", // "" hides the section
+    url: "", // "" hides the section — paste the couple's film link in the dashboard
     thumbnail: "/images/landscape/couples%20(4).webp",
     eyebrow: "A little film for you",
     title: "Save the Date",
@@ -67,31 +67,40 @@ export const defaultWedding = {
   // Love story timeline (after the video). Each chapter: when, title, text and a photo. Edit in the dashboard.
   loveStory: {
     eyebrow: "Our love story",
-    title: "Guided by His Grace",
-    intro: "“This is the day the Lord has made; let us rejoice and be glad in it.” — Psalm 118:24",
+    title: "Two Hearts, One Story",
+    intro: "“Love is patient, love is kind… It always protects, always trusts, always hopes, always perseveres.” — 1 Corinthians 13:4, 7",
     chapters: [
-      { when: "July 5, 2021", title: "A Meeting in the Lobby", image: "/images/portrait/couples%20(10).webp",
-        text: "We first met on July 5, 2021, in the lobby of a building. He was there as her financial advisor — neither of us knew that a simple appointment would be the beginning of something far greater than either of us had planned." },
-      { when: "In His time", title: "Patience & Faith", image: "/images/portrait/couples%20(12).webp",
-        text: "What began as conversations about the future slowly became a friendship, and the friendship became something more. We learned to wait, to pray, and to trust that God was writing our story. “I am the Lord; in its time I will do this swiftly.” — Isaiah 60:22" },
-      { when: "June 1, 2022", title: "Officially Us", image: "/images/portrait/couples%20(15).webp",
-        text: "On June 1, 2022, we officially began our relationship — a journey guided by God, held together by faith, patience and grace, through every season since." },
-      { when: "March 20, 2027", title: "Forever Begins", image: "/images/portrait/couples%20(18).webp",
-        text: "“I have found the one whom my soul loves.” — Song of Solomon 3:4. On March 20, 2027, before God, our families and our dearest friends, we will say “I do” — and we would love for you to be there." },
+      { when: "The beginning", title: "Two Paths", image: "/images/portrait/couples%20(9).webp",
+        text: "He was an engineer who loved building things that last; she was a doctor with a heart for caring for others. Two busy lives, two different callings — each walking a path that, unknown to them, was quietly leading toward the other." },
+      { when: "The first hello", title: "A Simple Introduction", image: "/images/portrait/couples%20(10).webp",
+        text: "It started the way the best stories often do — with a simple hello. A friendly conversation turned into easy laughter, and somewhere between the small talk and the shared smiles, Mark knew he wanted to know Mika a little more." },
+      { when: "Getting to know you", title: "Endless Conversations", image: "/images/portrait/couples%20(8).webp",
+        text: "Messages after long shifts, calls that ran past midnight, and coffee dates that always ended too soon. Between his blueprints and her hospital rounds, they always found time for each other — and slowly, a friendship became something more." },
+      { when: "Officially us", title: "Saying Yes to Us", image: "/images/portrait/couples%20(2).webp",
+        text: "With nervous hearts and a whole lot of courage, they decided to make it official. From that day on, it was no longer just Mark and Mika — it was us." },
+      { when: "Growing together", title: "Through Every Season", image: "/images/portrait/couples%20(3).webp",
+        text: "There were busy seasons, long distances and days that tested their patience. But through every challenge, they learned to pray together, to listen, and to choose each other again and again — growing stronger with every season." },
+      { when: "Little adventures", title: "Memories Made Together", image: "/images/portrait/couples%20(5).webp",
+        text: "Road trips up north, sunsets by the La Union shore, family gatherings and quiet weekends at home. Every little adventure added a new page to their story, and every memory made home feel more like each other." },
+      { when: "The question", title: "Forever Starts with Yes", image: "/images/portrait/couples%20(7).webp",
+        text: "One unforgettable moment, one ring and one heartfelt question. Mark asked Mika to spend the rest of her life with him — and with happy tears and the biggest smile, she said yes." },
+      { when: "January 8, 2027", title: "Our Forever Begins", image: "/images/portrait/couples%20(1).webp",
+        text: "“So they are no longer two, but one.” — Matthew 19:6. On January 8, 2027, before God, our families and our dearest friends, we will say “I do” at St. William the Hermit Cathedral — and we would love for you to be there." },
     ] as StoryChapter[],
   },
 
   // Order of the day (edit times in the dashboard)
   schedule: [
-    { time: "8:00 AM", label: "Entourage Assembly", place: "Metropolitan Cathedral Parish of St. John the Evangelist" },
-    { time: "8:30 AM", label: "Guest Arrival", place: "Metropolitan Cathedral Parish of St. John the Evangelist", note: "Kindly be seated 30 minutes before the ceremony" },
-    { time: "9:00 AM", label: "Wedding Ceremony", place: "Metropolitan Cathedral Parish of St. John the Evangelist" },
-    { time: "10:30 AM", label: "Photo Session" },
-    { time: "12:00 PM", label: "Program Proper", place: "The Village Royale", icon: "program" },
-    { time: "12:30 PM", label: "Wedding Lunch", place: "The Village Royale" },
-    { time: "1:30 PM", label: "Cake Cutting" },
-    { time: "2:00 PM", label: "First Dance & Party" },
-    { time: "3:00 PM", label: "Send-Off" },
+    { time: "12:30 PM", label: "Entourage Assembly", place: "St. William the Hermit Cathedral" },
+    { time: "1:00 PM", label: "Guest Arrival", place: "St. William the Hermit Cathedral", note: "Kindly be seated 30 minutes before the ceremony" },
+    { time: "1:30 PM", label: "Wedding Ceremony", place: "St. William the Hermit Cathedral" },
+    { time: "3:00 PM", label: "Photo Session" },
+    { time: "3:30 PM", label: "Cocktail Hour", place: "Solara Resort and Events Place" },
+    { time: "4:00 PM", label: "Reception & Program Proper", place: "Solara Resort and Events Place", icon: "program" },
+    { time: "5:30 PM", label: "Dinner", place: "Solara Resort and Events Place" },
+    { time: "7:00 PM", label: "Cake Cutting" },
+    { time: "7:30 PM", label: "First Dance & Party" },
+    { time: "9:00 PM", label: "Send-Off" },
   ] as { time: string; label: string; place?: string; note?: string; icon?: string }[], // place = location; icon: picked from the label (lib/timeline.ts), or name one
 
   // Where to Stay: recommended hotels for out-of-town guests (the section hides itself when the list is empty)
@@ -107,51 +116,57 @@ export const defaultWedding = {
   // "Explore": sights near the ceremony and reception, for guests staying a day or two.
   explore: {
     eyebrow: "While You’re in Town",
-    title: "Explore Pangasinan",
+    title: "Explore La Union",
     intro: "Staying a little longer? Here are a few places we love near the cathedral and the reception.",
     spots: [] as Spot[],
   },
 
-  // Color motif: warm browns and blush
+  // Color motif: brown shades (godfathers) and pink shades (godmothers)
   motif: [
-    { name: "Deep Cocoa", hex: "#835643" },
-    { name: "Terracotta", hex: "#C48C73" },
-    { name: "Beige Taupe", hex: "#CBAFA1" },
-    { name: "Dusty Blush", hex: "#E3CAC5" },
-    { name: "Warm Ivory", hex: "#F2E9E2" },
+    { name: "Copper Rust", hex: "#A86141" },
+    { name: "Hickory Brown", hex: "#6B4429" },
+    { name: "Barnwood", hex: "#402A1B" },
+    { name: "Bright Magenta", hex: "#FF007F" },
+    { name: "Magenta Glow", hex: "#FF1199" },
+    { name: "Deep Fuchsia", hex: "#C71585" },
+    { name: "Cerise", hex: "#DE3163" },
+    { name: "Hot Raspberry", hex: "#E30B5C" },
   ],
 
   dressCode: {
-    subtitle: "Deep Cocoa · Terracotta · Dusty Blush", // under the title (the motif's name); "" = none
-    guideImage: "/images/details/guest.webp", // attire illustration under the banner; "" = none
+    subtitle: "Brown Shades · Pink Shades", // under the title (the motif's name); "" = none
+    guideImage: "/images/details/attireguide.webp", // attire illustration under the banner; "" = none
     showGuide: true,
-    kind: "Strictly Formal", // heading above the color circles; "" = none
+    kind: "Formal or Semi-Formal Attire", // heading above the color circles; "" = none
     showMotif: true, // the color circles
-    intro: "Please dress in formal attire in our wedding colors. Kindly avoid casual clothes, casual shoes and white-colored attire.", // "" = none
+    // one item per line = a bulleted list; a line in CAPITALS = its heading. "" = none
+    intro: "DRESS CODE PROTOCOLS\nStrictly NO white (reserved for the bride).\nStrictly NO pinks (reserved for entourage & sponsors).\nStrictly NO khaki, cream, or beige (reserved for the groom).\nNo multi-colored prints, black, denim, t-shirts, shorts, or casual footwear.",
     showGroups: true, // the dress groups (all start closed; tap to open)
     groups: [
       {
-        title: "Secondary Sponsors",
-        gentlemen: "Beige or sand-toned suits, white dress shirt, brown accessories and brown leather shoes",
-        ladies: "Formal floor-length satin gowns in taupe, champagne, nude and ivory cream",
-        colors: ["#A88B7A", "#D8C3A5", "#E3C9B5", "#F3EAD9"],
-        image: "/images/details/secondary-sponsors.webp",
+        title: "Principal Sponsors",
+        gentlemen: "Ninong: Barong Tagalog",
+        ladies: "Ninang: Formal gown",
+        colors: ["#A86141", "#6B4429", "#402A1B", "#FF007F", "#FF1199", "#C71585", "#DE3163", "#E30B5C"],
+        note: "Brown shades for our Ninongs · pink shades for our Ninangs",
+        image: "/images/details/attire-sponsors.webp",
         hidden: false,
       },
       {
-        title: "Bridesmaids & Groomsmen",
-        gentlemen: "Champagne beige or warm sand suits, white shirt, chocolate brown necktie, matching pocket square and brown shoes",
-        ladies: "Floor-length chocolate brown or dark mocha gowns",
-        colors: ["#5C3A2E", "#835643", "#D8C3A5", "#E6D5BE"],
-        image: "/images/details/bridesmaid-groomsmen.webp",
+        title: "Entourage",
+        gentlemen: "Wine suit with a wine necktie",
+        ladies: "Floor-length gown in wine or pink shades",
+        colors: ["#7A1538", "#8A1A42", "#C71585", "#E39AB0"],
+        image: "/images/details/attire-entourage.webp",
         hidden: false,
       },
       {
         title: "Guests",
-        gentlemen: "Semi-formal dress shirts, tailored trousers, or coordinated suit separates in complementary colors",
-        ladies: "Semi-formal dresses in peach, coral, teal, seafoam and warm sand",
-        colors: ["#F2B8A0", "#E8836B", "#4E8C88", "#A8D5C6", "#D9C2A0"],
-        image: "/images/details/guest.webp",
+        gentlemen: "Button-down shirt with formal trousers",
+        ladies: "Long gown or formal dress",
+        colors: ["#9CAF88", "#B2C2A6", "#8FA9BE", "#A7BCCF", "#D4A537", "#D98E5A", "#B9A3D0", "#8E4585"],
+        note: "Sage green and dusty blue shades, or mustard yellow, muted orange, lavender and plum shades.",
+        image: "/images/details/attire-guest.webp",
         hidden: false,
       },
     ] as DressGroup[],
@@ -183,26 +198,95 @@ export const defaultWedding = {
   // label = heading on the site, ask = the "Will you be …?" text. e.g. { label: "Candle Sponsors", ask: "our candle sponsor" }
   customRoles: [] as CustomRole[],
   // the line under "The Entourage" heading: the two families' surnames ("" = none)
-  entourageFamilies: "",
+  entourageFamilies: "Tumbaga & Orlino Families",
   // The approved Entourage. The "Invites" tab of the Google Sheet (lib/content.ts) wins as soon as it has anyone in it;
   // while it is empty, this list is shown. Principal Sponsors: one person per line, Ninong (gentlemen, left) and Ninang (ladies, right); a Ninong followed
   // by a Ninang share a row as a couple, anyone else sits alone on their own side. Order = the printed entourage.
   invites: [
-    { name: "Randy J. Legaspi", nickname: "", role: "Ninong", status: "approved" },
-    { name: "Armida K. Dizon", nickname: "", role: "Ninang", status: "approved" },
-    { name: "Charisma T. Que", nickname: "", role: "Candle Sponsor", status: "approved" },
-    { name: "Jommel B. Cenisan", nickname: "", role: "Candle Sponsor", status: "approved" },
-    { name: "Gerald Paragas", nickname: "", role: "Veil Sponsor", status: "approved" },
-    { name: "Marvic Aquino", nickname: "", role: "Cord Sponsor", status: "approved" },
-    { name: "Grace T. Dela Cruz", nickname: "", role: "Cord Sponsor", status: "approved" },
-    { name: "John Paul Ubando", nickname: "", role: "Best Man", status: "approved" },
-    { name: "Greseny T. Dela Cruz", nickname: "", role: "Matron of Honor", status: "approved" },
-    { name: "Harold Karl Balolong", nickname: "", role: "Groomsman", status: "approved" },
-    { name: "Trisha Mae B. Tamayo", nickname: "", role: "Bridesmaid", status: "approved" },
-    { name: "Geraldine Mae B. Tamayo", nickname: "", role: "Bridesmaid", status: "approved" },
-    { name: "Angel Mae B. Tamayo", nickname: "", role: "Bridesmaid", status: "approved" },
-    { name: "Alayssa Mae B. Tamayo", nickname: "", role: "Bridesmaid", status: "approved" },
-    { name: "Chen Chen T. Calzo", nickname: "", role: "Bridesmaid", status: "approved" },
+    { name: "Mr. Arnulfo P. Tumbaga", nickname: "", role: "Parent of the Groom", status: "approved" },
+    { name: "Mrs. Annie C. Tumbaga", nickname: "", role: "Parent of the Groom", status: "approved" },
+    { name: "Dr. Rodolfo E. Orlino (†)", nickname: "", role: "Parent of the Bride", status: "approved" },
+    { name: "Dr. Maria Teresa V. Orlino", nickname: "", role: "Parent of the Bride", status: "approved" },
+    { name: "Mr. Russel Marzan", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Mrs. Maricris Marzan", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Hon. Francisco Paolo Ortega", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Hon. Maria Rosario Eufrosina Nisce", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Hon. Eulogio Clarence Martin De Guzman III", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Dr. Jeisela Gaerlan", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Hon. Hermenegildo Gualberto", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Dr. Jan Paulette Velasco", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Dr. Mario Bautista", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Dr. Vicky Ann Bautista", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Dr. Manuel Monis", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Dr. Richelle Villar", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Dr. Gerry Tolentino", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Dr. Maria Anna Tolentino", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Dr. Nelson Gundran", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Dr. Maricris Tejano", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Noel Orlino", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Dr. Elena Orlino", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Mauro Marzan", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Dr. Rosemarie Marzan", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Arch. Joseph Rapsing", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Arch. Clarita Rapsing", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Engr. Fernando Verzosa", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Mrs. Tricia Verzosa", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Engr. Feliciano Padua III", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Engr. Jane Rodriguez", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Engr. Ramil Abando", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Mrs. Lucilyn Abando", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Ferdinand Verzosa", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Mrs. Virgina Verzosa", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Jomar Lee", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Mrs. Irene Lee", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Rodolfo Marquez Jr.", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Mrs. Lanie Marquez", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Arturo Flores", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Mrs. Matet Ancheta", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Eric Ostrea", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Mrs. Elizabeth Ostrea", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Kristoffer Ian Verzosa", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Mrs. Romina Verzosa", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Edward Jucutan", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Mrs. Elizabeth Paredes", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Darwin Tumbaga", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Mrs. Genalyn Tumbaga", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Horacio Carillo", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Mrs. Mary Ann Carillo", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Cresente Agtarap", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Mrs. Soledad Agtarap", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Carlos Bien Reyes", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Mrs. Angelica Reyes", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Sam Donarc Ramos", nickname: "", role: "Candle Sponsor", status: "approved" },
+    { name: "Mrs. Fairy Joy Ramos", nickname: "", role: "Candle Sponsor", status: "approved" },
+    { name: "Mr. Jindrei Verzosa", nickname: "", role: "Veil Sponsor", status: "approved" },
+    { name: "Mrs. Nicole Verzosa", nickname: "", role: "Veil Sponsor", status: "approved" },
+    { name: "Atty. Al Duque", nickname: "", role: "Cord Sponsor", status: "approved" },
+    { name: "Dr. Paula Duque", nickname: "", role: "Cord Sponsor", status: "approved" },
+    { name: "Mr. Rodrigo Marco V. Orlino", nickname: "", role: "Best Man", status: "approved" },
+    { name: "Ms. Arnie C. Tumbaga", nickname: "", role: "Maid of Honor", status: "approved" },
+    { name: "Mr. Raphael Matthew Orlino", nickname: "", role: "Groomsman", status: "approved" },
+    { name: "Mr. Christopher Ryan Verzosa", nickname: "", role: "Groomsman", status: "approved" },
+    { name: "Mr. Zdref Rendolf Verzosa", nickname: "", role: "Groomsman", status: "approved" },
+    { name: "Mr. Lawrence Padua", nickname: "", role: "Groomsman", status: "approved" },
+    { name: "Mr. Zyrll Jerikko Jiniell Verzosa", nickname: "", role: "Groomsman", status: "approved" },
+    { name: "Mr. Cres Bernard Agtarap", nickname: "", role: "Groomsman", status: "approved" },
+    { name: "Mr. Zrone Jinrx Jbryl Verzosa", nickname: "", role: "Groomsman", status: "approved" },
+    { name: "Mr. Marc Louie Malig", nickname: "", role: "Groomsman", status: "approved" },
+    { name: "Alonah Padua", nickname: "", role: "Bridesmaid", status: "approved" },
+    { name: "Ms. Lean Galera", nickname: "", role: "Bridesmaid", status: "approved" },
+    { name: "Ms. Sheila Jaca Ramirez", nickname: "", role: "Bridesmaid", status: "approved" },
+    { name: "Ms. Zyrill Joy Abad", nickname: "", role: "Bridesmaid", status: "approved" },
+    { name: "Arch. Jericca Shan Cala-or", nickname: "", role: "Bridesmaid", status: "approved" },
+    { name: "Dr. Feonna Dale Sagoco", nickname: "", role: "Bridesmaid", status: "approved" },
+    { name: "Ms. Chelsea Rafanan", nickname: "", role: "Bridesmaid", status: "approved" },
+    { name: "Ms. Nga Tu Ta", nickname: "", role: "Bridesmaid", status: "approved" },
+    { name: "Kyrie Jasp Rosal", nickname: "", role: "Bible Bearer", status: "approved" },
+    { name: "Aidan Louie Padua", nickname: "", role: "Coin Bearer", status: "approved" },
+    { name: "Raizen Chant Verzosa", nickname: "", role: "Ring Bearer", status: "approved" },
+    { name: "Zara Anna Blaire Verzosa", nickname: "", role: "Flower Girl", status: "approved" },
+    { name: "Morrin Johanne Tumbaga", nickname: "", role: "Flower Girl", status: "approved" },
+    { name: "Zhalia Reignae Jaze Verzosa", nickname: "", role: "Flower Girl", status: "approved" },
   ] as Invite[],
   // Shown under the Entourage, each person with their part (not personal invites: some also have a role above).
   crew: [] as CrewGroup[],
@@ -211,10 +295,10 @@ export const defaultWedding = {
     "We invite you to join us as we receive the blessing of God on our marriage and share the joy of this beautiful beginning of our life together.",
 
   rsvp: {
-    deadline: "February 20, 2027",
+    deadline: "December 20, 2026",
     // "A note on guests"
     message:
-      "Our wedding is strictly by invitation, and a plus one is by invitation only. Kindly confirm your attendance through this website on or before February 20, 2027. For questions, please reach out to Ivanne or Claudine.",
+      "Our wedding is strictly by invitation, and a plus one is by invitation only. Kindly confirm your attendance through this website on or before December 20, 2026. For questions, please reach out to Mark or Mika.",
     maxGuests: 1,
     // "input": guests type their own name. "search": guests find their name in the guest list below
     // (encoded in the dashboard) and confirm pax, phone number and message. The list never reaches the browser.
@@ -237,18 +321,18 @@ export const defaultWedding = {
     title: "Wedding Reminders",
     intro: "A few notes to help everyone enjoy our celebration.",
     photos: [
-      "/images/portrait/couples%20(20).webp", "/images/portrait/couples%20(24).webp",
-      "/images/portrait/couples%20(28).webp", "/images/portrait/couples%20(32).webp",
+      "/images/portrait/couples%20(6).webp", "/images/portrait/couples%20(4).webp",
+      "/images/portrait/couples%20(8).webp", "/images/portrait/couples%20(9).webp",
     ] as string[],
     items: [
-      { title: "Unplugged Ceremony", text: "We kindly ask for minimal photography during the ceremony, and please avoid blocking our official photographers. Feel free to take pictures after the vows and share them with #IvAndClaudineWedding." },
-      { title: "Strictly Formal", text: "Please come in formal attire in our wedding colors. No casual clothes, no casual shoes, and kindly avoid white-colored attire." },
-      { title: "Arrival", text: "Kindly arrive at the cathedral by 8:30 AM. The wedding ceremony begins at 9:00 AM." },
-      { title: "Reception", text: "After the ceremony, join us at The Village Royale for lunch, laughter and dancing." },
+      { title: "Unplugged Ceremony", text: "We kindly ask for minimal photography during the ceremony, and please avoid blocking our official photographers. Feel free to take pictures after the vows and share them with #MarkAndMika2027." },
+      { title: "Formal or Semi-Formal", text: "Please come in formal or semi-formal attire. Kindly avoid white, pink, khaki, cream and beige, multi-colored prints, denim, T-shirts, shorts and casual footwear." },
+      { title: "Arrival", text: "Kindly arrive at St. William the Hermit Cathedral by 1:00 PM. The wedding ceremony begins at 1:30 PM." },
+      { title: "Reception", text: "After the ceremony, join us at Solara Resort and Events Place at 4:00 PM for dinner, laughter and dancing." },
       { title: "Seating", text: "All guests will have assigned seats. Kindly follow your assigned seat — our ushers will be happy to help you." },
       { title: "Plus One", text: "Our wedding is strictly by invitation. A plus one is by invitation only." },
       { title: "Parking", text: "Parking is available at both the cathedral and the reception venue." },
-      { title: "RSVP", text: "Kindly confirm your attendance through our website on or before February 20, 2027." },
+      { title: "RSVP", text: "Kindly confirm your attendance through our website on or before December 20, 2026." },
     ] as { title: string; text: string }[],
   },
 
@@ -332,8 +416,8 @@ export const defaultWedding = {
     countText: "to go", // "48 days to go"
     todayText: "Today is the day",
     // handwritten captions on the 12 collage prints (only the polaroids — 1, 3, 5, 7, 8, 10, 12 — show one)
-    captions: ["first chapter", "", "you & me", "", "forever", "", "us, always", "", "", "♡", "", "03 · 20 · 27"] as string[],
-    bouquet: "/decoration/corner-deco.webp", // transparent image over an envelope corner; "" = none (see BOUQUETS in lib/opening.ts)
+    captions: ["first chapter", "", "you & me", "", "forever", "", "us, always", "", "", "♡", "", "01 · 08 · 27"] as string[],
+    bouquet: "/decoration/envelope-deco.webp", // transparent image over an envelope corner; "" = none (see BOUQUETS in lib/opening.ts)
     bouquetSide: "left" as "left" | "right",
     seal: "/monogram/seal.webp", // wax seal picture (cracks in two on opening); "" = the drawn seal in the envelope colours
     dust: true, // floating golden specks
@@ -349,15 +433,15 @@ export const defaultWedding = {
       ceremony: { d: "/images/ceremony-d.webp" },
       reception: { d: "/images/reception-d.webp" },
       stay: { m: "/images/portrait/couples%20(3).webp", d: "/images/landscape/couples%20(3).webp" },
-      dresscode: { m: "/images/portrait/couples%20(46).webp", d: "/images/portrait/couples%20(46).webp" },
+      dresscode: { m: "/images/portrait/couples%20(3)-alt.webp", d: "/images/portrait/couples%20(3)-alt.webp" },
       entourage: { m: "/images/entourage-m.webp", d: "/images/entourage-d.webp" },
       rsvp: { m: "/images/rsvp-m.webp", d: "/images/rsvp-d.webp" },
       thanks: { m: "/images/thanks-m.webp", d: "/images/thanks-d.webp" },
-      card: { d: "/images/landscape/couples%20(13).webp" },
+      card: { d: "/images/landscape/couples%20(10).webp" },
       // photos fanned out of the envelope, either side of the card (opening screen)
-      envLeft: { m: "/images/portrait/couples%20(13).webp" },
-      envRight: { m: "/images/portrait/couples%20(15).webp" },
-      envCenter: { m: "/images/portrait/couples%20(6).webp" },
+      envLeft: { m: "/images/portrait/couples%20(3)-alt.webp" },
+      envRight: { m: "/images/portrait/couples%20(4).webp" },
+      envCenter: { m: "/images/portrait/couples%20(3).webp" },
     } as Record<PhotoSlotKey, PhotoSlot>,
     // Save the Date top photo on phones: crossfades through these portrait photos (empty = use the slot above)
     savedateSlides: [

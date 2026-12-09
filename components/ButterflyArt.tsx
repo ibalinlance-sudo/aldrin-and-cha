@@ -1,17 +1,18 @@
 // The butterfly drawing, shared by the envelope (EnvButterflies) and the garden (ButterflyGarden).
 // Wings flap in 3D through CSS (globals.css .bfly); --flap sets the wingbeat.
-// Five tones from the wedding motif: Dusty Blush, Terracotta, Deep Cocoa, Beige Taupe and Warm Ivory.
+// Five tones from the wedding motif (brown shades · pink shades): Copper Rust, Hickory Brown, Bright Magenta,
+// Deep Fuchsia and Cerise. Saturated, with a dark wing edge, so they stay visible on the pale pink pages.
 
 type Tone = {
   wing: [string, string, string, string, string]; // gradient from the body out to the wing edge
   stroke: string; band: string; vein: string; eye: string; spot: string;
 };
 export const BUTTERFLY_TONES: Tone[] = [
-  { wing: ["#a8705a", "#d3a39a", "#e9cdc7", "#f6e8e4", "#c99a90"], stroke: "#9a6a5c", band: "#a86f63", vein: "#7d5247", eye: "#9b6556", spot: "#fff7f4" }, // dusty blush
-  { wing: ["#8a4f3a", "#b97a60", "#d9a58c", "#f0d6c8", "#b07058"], stroke: "#86513d", band: "#8f553f", vein: "#6a3e2e", eye: "#7c4836", spot: "#fdf1ea" }, // terracotta
-  { wing: ["#4e3026", "#6f4636", "#9a6c58", "#cfae9c", "#6a4334"], stroke: "#4a2e24", band: "#43291f", vein: "#3a2219", eye: "#3f261d", spot: "#f2e4da" }, // deep cocoa
-  { wing: ["#7a6155", "#a88f82", "#cbb3a6", "#ebdfd7", "#a3897b"], stroke: "#7a6052", band: "#7d6356", vein: "#5c463b", eye: "#74594b", spot: "#fbf5f1" }, // beige taupe
-  { wing: ["#a98a7a", "#d9c4b6", "#efe3da", "#fbf6f2", "#cdb3a3"], stroke: "#a88674", band: "#b08f7d", vein: "#8a6b5b", eye: "#a4826f", spot: "#ffffff" }, // warm ivory
+  { wing: ["#6e3a22", "#a86141", "#cf8a63", "#e9b48f", "#7a3f24"], stroke: "#5a2f1c", band: "#5e321e", vein: "#4a2414", eye: "#4f2a18", spot: "#fff1e6" }, // copper rust
+  { wing: ["#3a2416", "#6b4429", "#94664a", "#c19676", "#402a1b"], stroke: "#2e1c11", band: "#33200f", vein: "#24160c", eye: "#2a1a10", spot: "#f6e6d8" }, // hickory brown / barnwood
+  { wing: ["#a3004f", "#ff007f", "#ff4fa3", "#ff9fcb", "#c2006a"], stroke: "#8c0045", band: "#9e0050", vein: "#6e0036", eye: "#7a003c", spot: "#fff0f7" }, // bright magenta
+  { wing: ["#7d0d55", "#c71585", "#e04aa6", "#f29acd", "#99106a"], stroke: "#6a0b48", band: "#760c50", vein: "#520838", eye: "#5e0a42", spot: "#fff0f8" }, // deep fuchsia
+  { wing: ["#8f1a3c", "#de3163", "#ec6a8c", "#f7a8bc", "#b0204c"], stroke: "#7c1634", band: "#8a1838", vein: "#5e0f26", eye: "#6c1230", spot: "#fff2f5" }, // cerise / hot raspberry
 ];
 const toneOf = (i: number) => BUTTERFLY_TONES[((i % BUTTERFLY_TONES.length) + BUTTERFLY_TONES.length) % BUTTERFLY_TONES.length];
 

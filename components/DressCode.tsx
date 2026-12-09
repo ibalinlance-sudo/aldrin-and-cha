@@ -3,11 +3,27 @@ import { useState } from "react";
 import { useWedding } from "./WeddingProvider";
 import Photo from "./Photo";
 import { IconChevron } from "./Icons";
+import SectionDeco from "./SectionDeco";
 
 // Bold every "Semi formal / Formal" (any case/spacing) so the attire stands out.
 function highlightAttire(text: string) {
   return text.split(/(semi[\s-]?formal\s*\/\s*formal)/gi).map((part, i) =>
     i % 2 === 1 ? <strong key={i} className="attire-hl">{part}</strong> : part
+  );
+}
+
+/** The note under the colours: one line = one paragraph, several lines = a bulleted list; a line in CAPITALS heads it. */
+function DressNote({ text }: { text: string }) {
+  const lines = text.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+  if (lines.length < 2) return <p className="dress-note reveal d1">{highlightAttire(text)}</p>;
+  const isHead = (l: string) => /[A-Z]/.test(l) && l === l.toUpperCase();
+  const head = isHead(lines[0]) ? lines[0] : "";
+  const items = head ? lines.slice(1) : lines;
+  return (
+    <div className="dress-rules reveal d1">
+      {head && <h3 className="dress-rules-head">{head}</h3>}
+      <ul>{items.map((l, i) => <li key={i}>{highlightAttire(l)}</li>)}</ul>
+    </div>
   );
 }
 
@@ -30,7 +46,8 @@ export default function DressCode() {
           {dc.subtitle && <p className="dress-sub">{dc.subtitle}</p>}
         </div>
       </div>
-      <div className="section dress-body" style={{ paddingTop: 30 }}>
+      <div className="section dress-body has-deco" style={{ paddingTop: 8 }}>
+        <SectionDeco spots={["bl"]} frame={false} />
         {dc.showGuide !== false && dc.guideImage && (
           <figure className="dress-guide reveal d1">
             <img src={dc.guideImage} alt="Guest attire guide in the wedding colors" loading="lazy" decoding="async" />
@@ -49,7 +66,7 @@ export default function DressCode() {
               ))}
             </div>
           )}
-          {dc.intro && <p className="dress-note reveal d1">{highlightAttire(dc.intro)}</p>}
+          {dc.intro && <DressNote text={dc.intro} />}
           {groups.length > 0 && (
             <div className="acc reveal d1">
               {groups.map((g, i) => {

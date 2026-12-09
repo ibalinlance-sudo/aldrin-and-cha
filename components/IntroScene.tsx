@@ -307,7 +307,7 @@ function Flourish({ sprig }: { sprig?: boolean }) {
 }
 
 /* ───────── envelope artwork (SVG) ───────── */
-// Matte envelope, striped liner with line-drawn peonies, wax seal. Colours come from the dashboard (lib/opening.ts).
+// Matte envelope, floral paper liner, wax seal. Colours come from the dashboard (lib/opening.ts).
 
 const SHADOW = "#3f311c";
 type P = { p: OpeningPalette };
@@ -422,69 +422,14 @@ function FlapInner({ p }: P) {
   );
 }
 
-// ruffled ring of n petals around radius r (wobble makes it look hand-drawn)
-function ruffle(r: number, n: number, rot: number, wobble = 0.12) {
-  const pt = (a: number, rr: number) => `${(Math.cos(a) * rr).toFixed(1)} ${(Math.sin(a) * rr).toFixed(1)}`;
-  let d = "";
-  for (let i = 0; i < n; i++) {
-    const a = rot + (i / n) * Math.PI * 2, b = rot + ((i + 1) / n) * Math.PI * 2;
-    const k = 1 + Math.sin(i * 2.3 + r) * wobble;
-    d += `${i ? "" : `M${pt(a, r * 0.8)}`} C${pt(a + 0.08, r * 1.12 * k)} ${pt(b - 0.08, r * 1.12 * k)} ${pt(b, r * 0.8)} `;
-  }
-  return d + "Z";
-}
+// the liner: the couple's floral paper (public/images/details/envelope-liner.webp), cropped to fill the envelope
+const LINER_SRC = "/images/details/envelope-liner.webp";
 
-function Leaf({ x, y, a, s = 1, p }: P & { x: number; y: number; a: number; s?: number }) {
+function LinerPattern({ id }: P & { id: string }) {
   return (
-    <g transform={`translate(${x} ${y}) rotate(${a}) scale(${s})`} stroke={p.ink} strokeWidth={1 / s} strokeLinecap="round">
-      <path d="M0 0 C 18 -20, 62 -22, 92 0 C 62 20, 18 18, 0 0 Z" fill={p.petal} />
-      <path d="M2 0 Q 46 -3 88 0" fill="none" />
-      {[18, 34, 50, 66].map((v) => <path key={v} d={`M${v} -1 Q ${v + 8} -8 ${v + 14} -12 M${v} 1 Q ${v + 8} 8 ${v + 14} 11`} fill="none" />)}
-    </g>
-  );
-}
-
-// line-drawn peony: blush petals, wine outlines (after the reference liner)
-function Peony({ x, y, s = 1, rot = 0, p }: P & { x: number; y: number; s?: number; rot?: number }) {
-  const line = { stroke: p.ink, strokeWidth: 1.1 / s, strokeLinejoin: "round" as const };
-  const rings: [number, number, string][] = [[64, 12, p.petal], [54, 11, p.petalLight], [44, 10, p.petal], [34, 9, p.petalLight], [24, 8, p.petal], [14, 6, p.petalLight]];
-  return (
-    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
-      {rings.map(([r, n, fill], i) => <path key={i} d={ruffle(r, n, i * 0.37)} fill={fill} {...line} />)}
-      {/* petal creases */}
-      {Array.from({ length: 14 }, (_, i) => {
-        const a = (i / 14) * Math.PI * 2 + 0.2, r1 = 18 + (i % 3) * 12;
-        return <path key={i} d={`M${(Math.cos(a) * r1).toFixed(1)} ${(Math.sin(a) * r1).toFixed(1)} q ${(Math.cos(a + 1.2) * 6).toFixed(1)} ${(Math.sin(a + 1.2) * 6).toFixed(1)} ${(Math.cos(a) * 9).toFixed(1)} ${(Math.sin(a) * 9).toFixed(1)}`} fill="none" {...line} />;
-      })}
-    </g>
-  );
-}
-
-function LinerPattern({ id, p }: P & { id: string }) {
-  return (
-    <>
-      <pattern id={`linerstripes-${id}`} width="44" height="44" patternUnits="userSpaceOnUse">
-        <rect width="44" height="44" fill={p.stripe1} />
-        <rect x="22" width="22" height="44" fill={p.stripe2} />
-      </pattern>
-      <pattern id={`liner-${id}`} width="600" height="414" patternUnits="userSpaceOnUse">
-        <rect width="600" height="414" fill={`url(#linerstripes-${id})`} />
-        {/* stems */}
-        <g fill="none" stroke={p.ink} strokeWidth="1.3">
-          <path d="M300 120 C 330 170, 360 210, 420 250" /><path d="M300 120 C 250 170, 200 220, 150 260" />
-          <path d="M470 70 C 450 120, 430 170, 420 250" />
-        </g>
-        <Leaf x={330} y={170} a={-35} s={0.9} p={p} /><Leaf x={270} y={170} a={215} s={0.9} p={p} />
-        <Leaf x={440} y={150} a={-70} s={0.8} p={p} /><Leaf x={200} y={225} a={160} s={0.8} p={p} />
-        <Leaf x={380} y={225} a={10} s={0.85} p={p} /><Leaf x={455} y={110} a={-10} s={0.7} p={p} />
-        <Peony x={300} y={110} s={1.05} rot={8} p={p} />
-        <Peony x={485} y={60} s={0.85} rot={-20} p={p} />
-        <Peony x={130} y={70} s={0.8} rot={30} p={p} />
-        <Peony x={300} y={300} s={1} rot={-12} p={p} />
-        <Peony x={560} y={250} s={0.85} rot={14} p={p} />
-        <Peony x={40} y={260} s={0.85} rot={-30} p={p} />
-      </pattern>
-    </>
+    <pattern id={`liner-${id}`} width="600" height="414" patternUnits="userSpaceOnUse">
+      <image href={LINER_SRC} width="600" height="414" preserveAspectRatio="xMidYMid slice" />
+    </pattern>
   );
 }
 

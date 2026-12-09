@@ -30,7 +30,7 @@ export default function DressCodeEditor({ c, up, connected }: { c: Wedding; up: 
       <Card title="Attire guide">
         <Check checked={dc.showGuide !== false} onChange={(v) => set({ showGuide: v })}>Show the attire guide image</Check>
         <PhotoPicker label="Image" value={dc.guideImage ?? ""} enabled={connected} keepPng maxEdge={2400} prefer="landscape"
-          onChange={(v) => set({ guideImage: v })} hint="A wide picture with a transparent background (PNG) looks best." />
+          onChange={(v) => set(v ? { guideImage: v, showGuide: true } : { guideImage: v })} hint="A wide picture with a transparent background (PNG) looks best." />
       </Card>
 
       <Card title="Color motif">
@@ -39,7 +39,7 @@ export default function DressCodeEditor({ c, up, connected }: { c: Wedding; up: 
         <ObjectList label="Colors" items={c.motif} onChange={(v) => up((d) => { d.motif = v; })}
           make={() => ({ name: "", hex: "#c5aa83" })} titleOf={(it) => it.name} subOf={(it) => it.hex}
           fields={[{ key: "name", label: "Name" }, { key: "hex", label: "Color", type: "color" }]} />
-        <Area label="Note under the colors" value={dc.intro} onChange={(v) => set({ intro: v })} hint="Leave empty to hide it." />
+        <Area label="Note under the colors" value={dc.intro} onChange={(v) => set({ intro: v })} hint="One item per line shows as a bulleted list; a first line in CAPITALS becomes its heading. Leave empty to hide it." />
       </Card>
 
       <Card title="Attire by group">
