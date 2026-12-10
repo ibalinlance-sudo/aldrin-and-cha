@@ -19,7 +19,7 @@ export const FONT_ROLES: { key: FontRole; label: string; hint: string; fallback:
 ];
 
 /** The site's original fonts (loaded by next/font in app/layout.tsx); "" in the theme means "keep this one". */
-export const DEFAULT_FONT_NAME: Record<FontRole, string> = { display: "Playfair Display", body: "EB Garamond", script: "Pinyon Script" };
+export const DEFAULT_FONT_NAME: Record<FontRole, string> = { display: "Cormorant Garamond", body: "EB Garamond", script: "Pinyon Script" };
 
 type Preset = { id: string; name: string; file: string; kind: "script" | "serif" | "sans"; weight?: string; personal?: boolean };
 // Files live in /public/fonts. `personal`: demo / personal-use licence — fine for a private wedding site, not for commercial use.

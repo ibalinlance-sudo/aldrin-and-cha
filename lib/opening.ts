@@ -2,23 +2,24 @@
 // is drawn from the palette built here; light and dark tones are derived from the chosen colours.
 
 export const OPENING_COLORS: { key: string; label: string; hint: string; def: string }[] = [
-  { key: "envelope", label: "Envelope", hint: "The paper of the envelope and its flap", def: "#1f2b4d" },
-  { key: "stripe1", label: "Liner stripe 1", hint: "Dark stripe inside the envelope", def: "#f1cfd2" },
-  { key: "stripe2", label: "Liner stripe 2", hint: "Light stripe inside the envelope", def: "#fbf1ee" },
-  { key: "petal", label: "Liner flowers", hint: "Peonies and leaves printed on the liner", def: "#c0364f" },
-  { key: "ink", label: "Flower outlines", hint: "Line drawing of the liner flowers", def: "#7d1631" },
-  { key: "seal", label: "Wax seal", hint: "The seal that cracks open", def: "#8e1b36" },
+  { key: "envelope", label: "Envelope", hint: "The paper of the envelope and its flap", def: "#e6d6bb" },
+  { key: "stripe1", label: "Liner stripe 1", hint: "Dark stripe inside the envelope", def: "#e3d3b8" },
+  { key: "stripe2", label: "Liner stripe 2", hint: "Light stripe inside the envelope", def: "#f7f0e3" },
+  { key: "petal", label: "Liner flowers", hint: "Roses and leaves printed on the liner", def: "#b8754a" },
+  { key: "ink", label: "Flower outlines", hint: "Line drawing of the liner flowers", def: "#6f4e37" },
+  { key: "seal", label: "Wax seal", hint: "The seal that cracks open", def: "#b8955f" },
 ];
 
 const HEX = /^#[0-9a-f]{6}$/i;
 
 // Bouquets included with the site (public/decoration). Tall ones hang down the envelope's side automatically.
 export const BOUQUETS: [src: string, name: string, tall: boolean][] = [
-  ["/decoration/envelope-deco.webp", "Crimson peonies & navy hydrangeas", false],
+  ["/decoration/bottom-left.webp", "Terracotta lily & cream blossoms (left)", false],
+  ["/decoration/bottom-right.webp", "Champagne rose & cream blossoms (right)", false],
 ];
 /** The envelope's bouquet. Bouquets of the earlier template (no longer in public/decoration) that a dashboard save may still
  *  hold mean "the default" now, so the envelope never shows a missing picture. */
-const RETIRED = new Set(["/decoration/bottom-left-deco.webp", "/decoration/left-corner.webp", "/decoration/peony-corner.webp", "/decoration/orchid-calla.webp", "/decoration/peony-bouquet.webp", "/decoration/bottomleft.webp", "/decoration/rose-corner.webp", "/decoration/corner-deco.webp"]);
+const RETIRED = new Set(["/decoration/envelope-deco.webp", "/decoration/bottom-left-deco.webp", "/decoration/left-corner.webp", "/decoration/peony-corner.webp", "/decoration/orchid-calla.webp", "/decoration/peony-bouquet.webp", "/decoration/bottomleft.webp", "/decoration/rose-corner.webp", "/decoration/corner-deco.webp"]);
 export const bouquetSrc = (v: string | undefined, def: string) => (v && RETIRED.has(v) ? def : v ?? def);
 
 /** Blend a #rrggbb colour toward white (t > 0) or black (t < 0). */

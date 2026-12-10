@@ -10,15 +10,9 @@ import { ButterflyArt } from "./ButterflyArt";
 
 // [start x (fraction of the envelope's width), size, delay ms, flap s, climb ms, heads right?, tone (ButterflyArt BUTTERFLY_TONES)]
 const FLIGHTS: [number, number, number, number, number, boolean, number][] = [
-  [0.46, 0.85, 0, 0.16, 1900, false, 0],
-  [0.56, 0.62, 300, 0.13, 1700, true, 1],
-  [0.38, 0.74, 600, 0.145, 1600, false, 2],
-  [0.62, 0.95, 900, 0.17, 1800, true, 3],
-  [0.5, 0.55, 1200, 0.12, 1500, true, 4],
-  [0.32, 0.68, 1500, 0.14, 1700, false, 1],
-  [0.68, 0.78, 1800, 0.155, 1750, true, 0],
-  [0.44, 0.6, 2100, 0.125, 1550, false, 3],
-  [0.58, 0.88, 2400, 0.165, 1850, true, 2],
+  [0.44, 0.5, 0, 0.13, 1800, false, 0],
+  [0.58, 0.42, 450, 0.12, 1650, true, 2],
+  [0.36, 0.46, 900, 0.125, 1700, false, 3],
 ];
 const START_MS = 2300; // the flap is almost fully open by now (flapOpen: 0.75–2.85s)
 

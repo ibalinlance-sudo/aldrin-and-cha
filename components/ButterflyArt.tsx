@@ -1,6 +1,6 @@
 // The butterfly drawing, shared by the envelope (EnvButterflies) and the garden (ButterflyGarden).
 // Wings flap in 3D through CSS (globals.css .bfly); --flap sets the wingbeat.
-// Five tones from the wedding motif (Pastel Pink #E8BFB2 · Pastel Blue #A9C9E8 · Beige #DCCBB0): pastel pink,
+// Five tones from the wedding motif (Pastel Pink #E3D3B7 · Pastel Blue #E2CFAF · Beige #DCCBB0): pastel pink,
 // dusty rose, pastel blue, powder blue and champagne beige. Each wing deepens toward the body and the edge,
 // so the pastel butterflies stay visible on the pale pink pages.
 
@@ -9,11 +9,11 @@ type Tone = {
   stroke: string; band: string; vein: string; eye: string; spot: string;
 };
 export const BUTTERFLY_TONES: Tone[] = [
-  { wing: ["#b8687a", "#d98f98", "#e8bfb2", "#f6dcd4", "#c27a86"], stroke: "#9e5668", band: "#a85a6c", vein: "#8a4658", eye: "#94506a", spot: "#fff6f3" }, // pastel pink
-  { wing: ["#4f7fae", "#7ea9d6", "#a9c9e8", "#d6e6f5", "#6290c0"], stroke: "#3f6c98", band: "#466f9c", vein: "#345a82", eye: "#3d6690", spot: "#f4f9ff" }, // pastel blue
+  { wing: ["#aa9276", "#d2bc96", "#e3d3b7", "#f2e8d8", "#b5a087"], stroke: "#917c63", band: "#9a8368", vein: "#7e6952", eye: "#88735c", spot: "#fcfaf6" }, // pastel pink
+  { wing: ["#9d8160", "#c7ac8d", "#e2cfaf", "#f2e9d9", "#b09372"], stroke: "#886d4f", band: "#8d7355", vein: "#725944", eye: "#81684c", spot: "#fcfaf7" }, // pastel blue
   { wing: ["#a9895a", "#c8ac80", "#dccbb0", "#f0e6d4", "#b89a6a"], stroke: "#937649", band: "#9c7e50", vein: "#7c6442", eye: "#8a6e48", spot: "#fffaf2" }, // champagne beige
-  { wing: ["#a04f66", "#c97487", "#e3a3ac", "#f4d0d2", "#b25f74"], stroke: "#8a4256", band: "#94475c", vein: "#723648", eye: "#7e3c52", spot: "#fff3f4" }, // dusty rose
-  { wing: ["#5a74a8", "#8aa0d0", "#b4c8e8", "#dce5f5", "#6c84b8"], stroke: "#4a6194", band: "#506898", vein: "#3c507a", eye: "#465c8c", spot: "#f5f8ff" }, // powder blue
+  { wing: ["#92795d", "#baa083", "#ddcaa9", "#f0e6d4", "#a38a6e"], stroke: "#7d684f", band: "#876f54", vein: "#665342", eye: "#715c49", spot: "#fcfaf6" }, // dusty rose
+  { wing: ["#9a8368", "#c4af96", "#e3d4b9", "#f3ebdf", "#ab9479"], stroke: "#877157", band: "#8B765D", vein: "#6e5a48", eye: "#806b52", spot: "#fdfbf8" }, // powder blue
 ];
 const toneOf = (i: number) => BUTTERFLY_TONES[((i % BUTTERFLY_TONES.length) + BUTTERFLY_TONES.length) % BUTTERFLY_TONES.length];
 
@@ -79,14 +79,14 @@ function Body() {
     <svg className="bf-body" viewBox="0 0 20 110" aria-hidden>
       <defs>
         <linearGradient id="bf-body-g" x1="0" x2="1">
-          <stop offset="0" stopColor="#5c4a60" /><stop offset=".45" stopColor="#8a788e" /><stop offset="1" stopColor="#4a3c50" />
+          <stop offset="0" stopColor="#5c554e" /><stop offset=".45" stopColor="#8a788e" /><stop offset="1" stopColor="#4c4640" />
         </linearGradient>
       </defs>
       {/* antennae with clubbed tips */}
-      <g fill="none" stroke="#5c4a60" strokeWidth=".9" strokeLinecap="round">
+      <g fill="none" stroke="#5c554e" strokeWidth=".9" strokeLinecap="round">
         <path d="M9 30 C 7 20, 3 12, 0 4" /><path d="M11 30 C 13 20, 17 12, 20 4" />
       </g>
-      <circle cx="0.6" cy="4.5" r="1.4" fill="#5c4a60" /><circle cx="19.4" cy="4.5" r="1.4" fill="#5c4a60" />
+      <circle cx="0.6" cy="4.5" r="1.4" fill="#5c554e" /><circle cx="19.4" cy="4.5" r="1.4" fill="#5c554e" />
       <ellipse cx="10" cy="34" rx="3.6" ry="3.4" fill="url(#bf-body-g)" />
       <ellipse cx="10" cy="46" rx="3.8" ry="9" fill="url(#bf-body-g)" />
       <ellipse cx="10" cy="72" rx="2.8" ry="17" fill="url(#bf-body-g)" />

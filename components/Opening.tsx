@@ -171,7 +171,7 @@ export default function Opening() {
 
       <nav className={`menu ${menu ? "open" : ""}`} aria-hidden={!menu}>
         <div className="menu-photo">
-          <img src="/images/menu-photo.webp" alt="" />
+          <img src="/images/landscape/couples%20(3).webp" alt="" />
           <div className="menu-photo-cap">
             <Monogram />
             <span>{wedding.dateLabel}</span>
