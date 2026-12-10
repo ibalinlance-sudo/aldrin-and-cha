@@ -101,6 +101,12 @@ function Single({ col }: { col: Col }) {
   );
 }
 
+/** "Matron of Honor", "Maid of Honor", or both when there is one of each. */
+const honorTitle = (roles: string[]) => {
+  const matron = roles.some((r) => /matron/i.test(r)), maid = roles.some((r) => !/matron/i.test(r));
+  return matron && maid ? "Matron & Maid of Honor" : matron ? "Matron of Honor" : "Maid of Honor";
+};
+
 const BEARER_ORDER = ["Bible Bearer", "Ring Bearer", "Coin Bearer", "Banner Bearer"];
 
 export default function Entourage() {
@@ -140,7 +146,7 @@ export default function Entourage() {
             { title: "Veil Sponsors", names: names("veilSponsors") },
             { title: "Cord Sponsors", names: names("cordSponsors") },
           ]} />
-          <Pair left={{ title: "Best Man", names: names("bestMan") }} right={{ title: g.maidOfHonor.some((m) => /matron/i.test(m.invite.role)) ? "Matron of Honor" : "Maid of Honor", names: names("maidOfHonor") }} />
+          <Pair left={{ title: "Best Man", names: names("bestMan") }} right={{ title: honorTitle(g.maidOfHonor.map((m) => m.invite.role)), names: names("maidOfHonor") }} />
           <Pair left={{ title: "Groomsmen", names: names("groomSquad") }} right={{ title: "Bridesmaids", names: names("brideSquad") }} />
           {chunks(bearers.filter((b) => b.names.length), 3).map((row, i) => <Trio key={`b${i}`} cols={row} />)}
           {g.flowerGirls.length > 0 && <Single col={{ title: "Flower Girls", names: names("flowerGirls") }} />}

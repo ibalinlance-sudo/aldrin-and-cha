@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useWedding } from "./WeddingProvider";
 import Photo from "./Photo";
 import { IconChevron } from "./Icons";
@@ -30,6 +30,25 @@ function DressNote({ text }: { text: string }) {
 export default function DressCode() {
   const wedding = useWedding();
   const [open, setOpen] = useState<number | null>(null); // every group starts closed; tap one to open it
+  const items = useRef<(HTMLDivElement | null)[]>([]);
+
+  // Open a group and bring it into view, so its content shows just below the tapped title
+  // (a group closing above it would otherwise pull the page up, or the content would open off-screen).
+  const toggle = (i: number) => {
+    const opening = open !== i;
+    setOpen(opening ? i : null);
+    if (!opening) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.setTimeout(() => {
+      const el = items.current[i];
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const top = 84; // clear of the fixed top bar
+      if (r.top < top || r.bottom > window.innerHeight - 16) {
+        window.scrollTo({ top: window.scrollY + r.top - top, behavior: reduce ? "auto" : "smooth" });
+      }
+    }, reduce ? 0 : 580); // after the panel has finished opening (.acc-panel transition)
+  };
   const dc = wedding.dressCode;
   const groups = dc.showGroups === false ? [] : dc.groups.filter((g) => !g.hidden);
   const showMotif = dc.showMotif !== false && wedding.motif.length > 0;
@@ -72,8 +91,8 @@ export default function DressCode() {
               {groups.map((g, i) => {
                 const isOpen = open === i;
                 return (
-                  <div key={g.title + i} className={`acc-item ${isOpen ? "open" : ""}`}>
-                    <button className="acc-btn" onClick={() => setOpen(isOpen ? null : i)} aria-expanded={isOpen}>
+                  <div key={g.title + i} ref={(el) => { items.current[i] = el; }} className={`acc-item ${isOpen ? "open" : ""}`}>
+                    <button className="acc-btn" onClick={() => toggle(i)} aria-expanded={isOpen}>
                       <span className="acc-title">{g.title}</span>
                       <span className="acc-icon" aria-hidden><IconChevron /></span>
                     </button>
@@ -94,7 +113,7 @@ export default function DressCode() {
                             <div className="swatches">
                               <small>Palette</small>
                               <span className="swatch-row">
-                                {g.colors.map((c, k) => <span key={c + k} className="swatch" style={{ background: c }} title={c} />)}
+                                {g.colors.map((c, k) => <span key={c + k} className="swatch" style={{ background: c, ["--k" as string]: k }} title={c} />)}
                               </span>
                             </div>
                           )}

@@ -236,7 +236,7 @@ export default function IntroScene({ stage, onOpen, onView }: { stage: Stage; gu
             </span>
           )}
 
-          {/* beige butterflies that climb out of the envelope once the flap is open */}
+          {/* butterflies in the motif colours that climb out of the envelope once the flap is open */}
           <EnvButterflies fire={stage !== "closed"} envRef={envRef} />
 
           <span className="env-pocket">

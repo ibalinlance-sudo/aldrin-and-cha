@@ -11,7 +11,8 @@ export default function Gifts() {
   const [active, setActive] = useState(0);
   const [copied, setCopied] = useState(-1);
   const toast = useToast();
-  if (!accounts.length) return null;
+  // the gift note shows on its own; account cards appear once one is added
+  if (!accounts.length && !intro.trim()) return null;
 
   const copy = async (k: number, bank: string, num: string) => {
     if (!(await copyText(num.replace(/\s/g, "")))) return;
@@ -38,7 +39,7 @@ export default function Gifts() {
           </div>
         )}
 
-        <div className={`gift-cards gift-n${Math.min(accounts.length, 3)} reveal d2`}>
+        {accounts.length > 0 && <div className={`gift-cards gift-n${Math.min(accounts.length, 3)} reveal d2`}>
           {accounts.map((a, k) => {
             // a masked number ("****7060") is shown as it is: there is nothing useful to copy
             const masked = /[*•x]{3,}/i.test(a.accountNumber);
@@ -91,7 +92,7 @@ export default function Gifts() {
               </article>
             );
           })}
-        </div>
+        </div>}
 
         <p className="gifts-note reveal"><span aria-hidden /> Your presence is the greatest gift of all. <span aria-hidden /></p>
       </div>

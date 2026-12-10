@@ -5,11 +5,7 @@ import { IconCopy } from "./Icons";
 import { useToast, copyText } from "./useToast";
 
 // photos never shown in "Our Story in Frames", even if they are in the gallery list
-const HIDDEN = new Set([
-  "/images/portrait/couples (4).webp",
-  "/images/portrait/couples (15).webp",
-  "/images/portrait/couples (60).webp",
-]);
+const HIDDEN = new Set<string>([]);
 const isHidden = (src: string) => {
   try { return HIDDEN.has(decodeURI(src.split(/[?#]/)[0])); } catch { return HIDDEN.has(src); }
 };
