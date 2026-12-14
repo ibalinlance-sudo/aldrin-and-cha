@@ -115,6 +115,7 @@ export default function Venues() {
     : [ceremony, reception];
 
   return (
+    <>
     <section id="details" className="section sec-ivory grain has-deco">
       <SectionDeco spots={["tl", "br", "mr", "ml"]} />
       <div className="container">
@@ -128,15 +129,24 @@ export default function Venues() {
           {venues.map((v, i) => <Venue key={v.label} v={v} i={i} />)}
         </div>
 
-        {wedding.schedule.length > 0 && (
-          <div className="schedule">
-            <header className="sec-head reveal">
-              <p className="eyebrow">Order of the Day</p>
-            </header>
-            <Timeline items={wedding.schedule} />
-          </div>
-        )}
       </div>
     </section>
+    {wedding.schedule.length > 0 && (
+      <section id="schedule" className="sec-cream">
+        <div className="dress-hero">
+          <div className="bg-photo"><img src="/images/landscape/couples%20(2).webp" alt="" loading="lazy" decoding="async" /></div>
+          <div className="shade" />
+          <div className="inner reveal">
+            <p className="eyebrow">Our Programme</p>
+            <h2 className="title">Order of the <em>Day</em></h2>
+            <div className="rule" />
+          </div>
+        </div>
+        <div className="section schedule" style={{ paddingTop: 16 }}>
+          <Timeline items={wedding.schedule} />
+        </div>
+      </section>
+    )}
+    </>
   );
 }

@@ -1050,46 +1050,21 @@ h1, h2, h3, h4, p { margin: 0; }
 .venue-btn span { white-space: nowrap; }
 .venue-via { margin-top: 6px; font-family: var(--font-display); font-style: italic; font-size: .82rem; color: var(--muted); }
 
-/* order of the day — compact programme: phones list the moments (time · icon · what & where) on a fine gold line;
-   desktop sets them side by side, the line running through their icons. */
-.schedule { max-width: 980px; margin: clamp(44px, 6vw, 64px) auto 0; }
-.schedule .sec-head { margin-bottom: 14px; }
-.tl {
-  --mark: 40px; list-style: none; margin: 0 auto; padding: 18px clamp(16px, 4vw, 26px);
-  max-width: 460px; display: grid; gap: 6px; position: relative;
-  background: rgba(255, 252, 251, .82); border: 1px solid rgba(180, 138, 76, .4); border-radius: 4px;
-  box-shadow: 0 18px 40px -28px rgba(75, 51, 30, .45);
-}
-.tl-item { position: relative; display: grid; grid-template-columns: 78px var(--mark) 1fr; align-items: center; column-gap: 14px; padding: 6px 0; }
-/* the line between the marks */
-.tl-item:not(:last-child)::after {
-  content: ""; position: absolute; left: calc(78px + 14px + var(--mark) / 2); top: calc(50% + var(--mark) / 2 + 2px);
-  height: calc(100% - var(--mark) + 2px); width: 1px; background: rgba(180, 138, 76, .5);
-}
-.tl-time { font-family: var(--font-display); font-style: italic; font-size: 1.02rem; line-height: 1.2; color: var(--wine); text-align: right; }
-.tl-mark {
-  display: grid; place-items: center; width: var(--mark); height: var(--mark); border-radius: 50%;
-  background: var(--paper); border: 1px solid rgba(180, 138, 76, .65);
-}
-.tl-icon { width: 68%; height: 68%; background: var(--brown); -webkit-mask: no-repeat center / contain; mask: no-repeat center / contain; }
-.tl-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brown); }
-.tl-text { display: flex; flex-direction: column; min-width: 0; text-align: left; }
-.tl-label { font-size: .74rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--ink); line-height: 1.4; }
-.tl-place { font-size: .84rem; line-height: 1.35; color: var(--ink-soft); }
-.tl-note { font-family: var(--font-display); font-style: italic; font-size: .82rem; line-height: 1.35; color: var(--muted); }
-
-@media (min-width: 820px) {
-  .tl { --mark: 48px; max-width: 860px; padding: 26px 28px 22px; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 18px; }
-  .tl-n2 { max-width: 620px; }
-  .tl-item { grid-template-columns: 1fr; grid-template-rows: auto var(--mark) auto; justify-items: center; row-gap: 10px; padding: 0; text-align: center; }
-  .tl-time { order: 0; text-align: center; font-size: 1.15rem; }
-  .tl-mark { order: 1; position: relative; z-index: 1; box-shadow: 0 0 0 6px rgba(255, 252, 251, .95); }
-  .tl-text { order: 2; text-align: center; align-items: center; }
-  .tl-item:not(:last-child)::after {
-    left: calc(50% + var(--mark) / 2 + 6px); right: auto; top: calc(1.15rem * 1.2 + 10px + var(--mark) / 2);
-    width: calc(100% + 18px - var(--mark) - 12px); height: 1px;
-  }
-}
+/* order of the day (its own section under a full-width fading banner): one row per moment
+   (icon · time, what, where) with a hairline between rows. Same single column on every screen. */
+.schedule { max-width: 560px; margin: 0 auto; }
+.tl { --mark: 40px; list-style: none; margin: 0 auto; padding: 0 clamp(8px, 3vw, 16px); max-width: 360px; display: grid; }
+.tl-item { display: grid; grid-template-columns: var(--mark) 1fr; align-items: center; column-gap: 16px; padding: 14px 0; }
+.tl-item:not(:last-child) { border-bottom: 1px solid rgba(180, 138, 76, .3); }
+.tl-mark { display: grid; place-items: center; width: var(--mark); height: var(--mark); }
+.tl-icon { width: 100%; height: 100%; background: var(--wine); -webkit-mask: no-repeat center / contain; mask: no-repeat center / contain; }
+.tl-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--wine); }
+.tl-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; text-align: left; }
+.tl-time { font-family: var(--font-display); font-style: italic; font-size: 1.2rem; line-height: 1.2; color: var(--wine); }
+.tl-label { font-size: .72rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); line-height: 1.4; }
+.tl-place { display: flex; align-items: flex-start; gap: 6px; font-size: .8rem; line-height: 1.35; color: var(--ink-soft); }
+.tl-place svg { flex-shrink: 0; width: 11px; height: 11px; margin-top: .15em; color: var(--wine); }
+.tl-note { font-family: var(--font-display); font-style: italic; font-size: .85rem; line-height: 1.35; color: var(--muted); }
 
 @media (prefers-reduced-motion: reduce) { .venue-photo img { transition: opacity .6s; transform: none !important; } }
 
@@ -1146,6 +1121,19 @@ h1, h2, h3, h4, p { margin: 0; }
 .dress-hero .title { font-size: clamp(2.6rem, 10vw, 4.2rem); }
 .dress-hero.no-photo { height: auto; padding-top: clamp(80px, 12vw, 140px); }
 .dress-body { text-align: center; }
+/* dress code rows, as on the reference card: text beside the picture, sides alternating, colour circles under the text */
+.dc-rows { display: grid; gap: clamp(28px, 6vw, 48px); width: min(100%, 640px); margin: 12px auto 0; }
+.dc-row { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: clamp(8px, 3vw, 24px); }
+.dc-row.flip { grid-template-columns: .95fr 1.05fr; }
+.dc-row.flip .dc-img { order: -1; }
+.dc-row.wide { grid-template-columns: 1fr 1fr; }
+.dc-text { text-align: center; }
+.dc-who { margin: 0; font-family: var(--font-display); font-style: italic; font-size: clamp(1.05rem, 4vw, 1.35rem); color: var(--ink); }
+.dc-attire { margin: 2px 0 4px; font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: clamp(.95rem, 3.6vw, 1.2rem); color: var(--ink); }
+.dc-line { margin: 0; font-family: var(--font-display); font-size: clamp(.92rem, 3.4vw, 1.1rem); line-height: 1.35; color: var(--ink); }
+.dc-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(6px, 2vw, 10px); margin-top: 14px; }
+.dc-dot { width: clamp(30px, 8vw, 42px); aspect-ratio: 1; border-radius: 50%; box-shadow: 0 3px 8px rgba(112, 89, 68, .2); }
+.dc-img { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 14px rgba(112, 89, 68, .16)); }
 .dress-sub { margin-top: 14px; font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.28em; font-size: 0.85rem; color: var(--ink-soft); }
 
 /* the guest attire illustration: straight on the page (no frame), a soft shadow under the figures, caption in script */
@@ -1857,6 +1845,13 @@ h1, h2, h3, h4, p { margin: 0; }
 .thanks-names { font-family: var(--font-script); font-size: clamp(2.2rem, 8vw, 2.7rem); line-height: 1.25; color: var(--blush-soft); }
 .thanks-seal { display: grid; place-items: center; width: 56px; height: 56px; margin-top: 12px; border-radius: 50%; background: var(--brown); box-shadow: 0 0 0 4px rgba(166, 137, 103, .3), 0 10px 22px rgba(0, 0, 0, .4); }
 .thanks-seal .monogram { font-size: 1.7rem; color: var(--blush-soft); }
+/* phones: the card starts low, so the couple stays in view; the photo keeps its full-screen framing and the
+   section runs on below it in the card's brown */
+@media (max-width: 899px) {
+  .thanks { background: rgb(100, 78, 59); padding-top: 68svh; min-height: 0; }
+  .thanks .bg-photo, .thanks .shade { bottom: auto; height: 100svh; }
+  .thanks .shade { background: linear-gradient(180deg, rgba(24, 24, 24, .4) 0%, rgba(24, 24, 24, 0) 16%), linear-gradient(180deg, rgba(123, 96, 72, 0) 50%, rgba(123, 96, 72, .45) 72%, rgb(100, 78, 59) 100%); }
+}
 @media (min-width: 900px) { .thanks { align-items: center; justify-content: flex-end; padding: 80px 7vw; } .thanks .shade { background: linear-gradient(90deg, rgba(100, 78, 59, 0) 35%, rgba(100, 78, 59, .6) 100%), linear-gradient(180deg, rgba(24, 24, 24, .4) 0%, rgba(24, 24, 24, 0) 16%); } .thanks-inner { margin: 0; } }
 
 /* ─── Wedding playlist ─── */

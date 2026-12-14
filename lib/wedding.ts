@@ -157,15 +157,17 @@ export const defaultWedding = {
 
   // Guest attire color palette
   motif: [
-    { name: "Champagne Gold", hex: "#CDB083" },
-    { name: "Beige", hex: "#E3D3B8" },
-    { name: "Brown", hex: "#6F4E37" },
+    { name: "Chocolate Brown", hex: "#3F2318" },
+    { name: "Espresso Brown", hex: "#6B4530" },
+    { name: "Caramel Brown", hex: "#B07A45" },
+    { name: "Mocha Brown", hex: "#C9A084" },
+    { name: "Beige Brown", hex: "#E8D2B5" },
   ],
 
   dressCode: {
-    subtitle: "Strictly Formal Attire", // under the title (the motif's name); "" = none
-    guideImage: "/images/details/guest.webp", // attire illustration under the banner; "" = none
-    showGuide: true,
+    subtitle: "Formal & Semi-Formal Attire", // under the title (the motif's name); "" = none
+    guideImage: "/images/details/guests.webp", // attire illustration under the banner; "" = none
+    showGuide: false, // off: the Guests group below already shows this illustration
     kind: "Guest Attire Color Palette", // heading above the color circles; "" = none
     showMotif: true, // the color circles
     // one item per line = a bulleted list; a line in CAPITALS = its heading. "" = none
@@ -174,27 +176,29 @@ export const defaultWedding = {
     groups: [
       {
         title: "Principal Sponsors",
-        gentlemen: "Barong Tagalog in champagne or ivory, with brown trousers",
-        ladies: "Long gown in champagne gold or taupe",
-        colors: ["#E6D3B3", "#CDB083", "#B39274", "#5E4229"],
-        image: "/images/details/principalsponsors.webp",
+        gentlemen: "Formal attire: Barong Tagalog & black pants",
+        ladies: "Formal attire: Filipiniana in camel color",
+        colors: ["#C19A6B"],
+        note: "Camel",
+        image: "/images/details/principal_sponsors.webp",
         hidden: false,
       },
       {
-        title: "Secondary Sponsors",
-        gentlemen: "Brown suit & necktie",
-        ladies: "Long gown in mocha or taupe",
-        colors: ["#6F4E37", "#9C7A5B", "#B39274"],
-        image: "/images/details/secondarysponsors.webp",
+        title: "Entourage",
+        gentlemen: "Formal attire: Barong Tagalog & black pants",
+        ladies: "Formal attire: beige floor-length gown",
+        colors: ["#E8D2B5"],
+        note: "Beige",
+        image: "/images/details/entourage.webp",
         hidden: false,
       },
       {
         title: "Guests",
-        gentlemen: "Suit or blazer in beige or brown",
-        ladies: "Long or midi dress",
-        colors: ["#CDB083", "#E3D3B8", "#8A5A3C", "#6F4E37"],
-        note: "Champagne gold, beige or brown.",
-        image: "/images/details/guest.webp",
+        gentlemen: "Semi-formal attire: long-sleeve polo or dress shirt with slacks",
+        ladies: "Semi-formal attire: long or midi dress",
+        colors: ["#3F2318", "#6B4530", "#B07A45", "#C9A084", "#E8D2B5"],
+        note: "We would love to see you in beige brown, mocha brown, caramel brown, espresso brown and chocolate brown.",
+        image: "/images/details/guests.webp",
         hidden: false,
       },
     ] as DressGroup[],
