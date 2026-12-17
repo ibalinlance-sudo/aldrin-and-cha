@@ -16,6 +16,13 @@ const SPARKS: [number, number, number, number, number, number][] = [
 
 const SPOTLIGHT_MS = 2800;
 
+// The three illustrated reminders shown under the heading.
+const COUPLES = [
+  { src: "/decoration/couple_one.png", label: "Be on time" },
+  { src: "/decoration/couple_two.png", label: "Have fun" },
+  { src: "/decoration/couple_three.png", label: "Finish the event!" },
+];
+
 /** "FAQs": a fanned row of small photos, a title, and the questions as cards that open to show their answer. */
 export default function Reminders() {
   const wedding = useWedding();
@@ -88,6 +95,17 @@ export default function Reminders() {
           <h2 className="gr-title">{r.title || "Gentle Reminders"}</h2>
           {r.intro && <p className="gr-intro">{r.intro}</p>}
         </header>
+        <div className="gr-couples">
+          <p className="gr-couples-title reveal">Reminders</p>
+          <ul className="gr-couples-row">
+            {COUPLES.map((c, i) => (
+              <li key={c.src} className={`gr-couple reveal d${i + 1}`}>
+                <img src={c.src} alt="" loading="lazy" decoding="async" />
+                <span>{c.label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
         <div className="gr-list">
           {items.map((it, i) => {
             const isOpen = open === i;

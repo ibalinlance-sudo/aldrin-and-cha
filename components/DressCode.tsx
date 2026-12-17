@@ -10,7 +10,7 @@ const ROWS: Row[] = [
   {
     who: "Principal Sponsors",
     attire: "Formal Attire",
-    lines: ["Ladies in Camel color Filipiniana", "Gentlemen in Barong Tagalog & Black Pants"],
+    lines: ["Ladies in Camel color Floor-length gown", "Gentlemen in Barong Tagalog & Black Pants"],
     colors: [{ name: "Camel", hex: "#C19A6B" }],
     image: "/images/details/principal_sponsors.webp",
   },

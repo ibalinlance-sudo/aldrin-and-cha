@@ -177,7 +177,7 @@ export const defaultWedding = {
       {
         title: "Principal Sponsors",
         gentlemen: "Formal attire: Barong Tagalog & black pants",
-        ladies: "Formal attire: Filipiniana in camel color",
+        ladies: "Formal attire: camel floor-length gown",
         colors: ["#C19A6B"],
         note: "Camel",
         image: "/images/details/principal_sponsors.webp",
